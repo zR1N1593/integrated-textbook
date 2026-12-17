@@ -65,6 +65,11 @@ h1{margin:2px 0 10px;font-size:28px;line-height:1.4;font-weight:700}
 .fig .lv{stroke:var(--ink);stroke-width:2}.fig .nbt{fill:var(--mute)!important}.fig .cor{stroke:var(--mute);stroke-dasharray:3 3}
 .fig .el{stroke:var(--fg1);stroke-width:1.6;fill:none}.fig .brk{stroke:var(--sub);fill:var(--card)}
 .fig figcaption{margin-top:10px;font-size:13px;line-height:1.7;color:var(--sub)}.fig .fsrc{display:block;margin-top:4px;color:var(--mute)}
+.ftype,.fcard{border:1px solid var(--line);border-radius:8px;padding:14px 16px 4px;margin:0 0 14px;background:var(--card)}
+.fhd{font-weight:700;margin-bottom:6px;display:flex;gap:8px;align-items:baseline}.fhd .no{color:var(--mute);font-weight:400;font-size:14px}
+.tag{display:inline-block;min-width:1.6em;text-align:center;border:1px solid var(--line2);border-radius:4px;font-size:12px;font-weight:700;line-height:1.6;margin-right:2px}
+.fflow ul{list-style:none;padding-left:0}.fln{font-size:14px;color:var(--sub)}.fcard .eq{margin:10px 0}
+.fcard dl{display:grid;grid-template-columns:minmax(4.5em,7em) 1fr;gap:4px 10px;font-size:14px;margin:0 0 12px}.fcard dt{color:var(--mute)}.fcard dd{margin:0;overflow-x:auto}
 .cite{font-size:13px;color:var(--mute);border-left:2px solid var(--line2);padding-left:10px}
 .eq{margin:22px 0;padding:18px 12px;background:var(--box);border-radius:8px;overflow-x:auto}
 .eq .katex{font-size:1.06em}
@@ -1813,7 +1818,7 @@ function side(){
   $('#tree').innerHTML=SUB.map(s=>`<a class="sj" href="#ch-${s.id}-1"><span class="dot" style="background:var(--${s.id})"></span>${s.n}</a>`+
     s.ch.map((c,i)=>{const items=NODES.filter(x=>x.s===s.id&&x.c===i+1&&(!q||(x.t+x.g+x.k+(x.sh||'')).toLowerCase().includes(q)));
       const open=q?items.length:(here.s===s.id&&here.c===i+1);if(q&&!items.length)return '';
-      return `<a class="ch${here.s===s.id&&here.c===i+1?' cur':''}" href="#ch-${s.id}-${i+1}">${esc(c)}</a>`+(open?items.map(x=>`<a class="it${here.id===x.id?' on':''}" href="#${x.id}">${esc(x.sh||x.t)}${known.has(x.id)?'<span class="ok"> ✓</span>':''}</a>`).join(''):'')}).join('')).join('');
+      return `<a class="ch${here.s===s.id&&here.c===i+1?' cur':''}" href="#ch-${s.id}-${i+1}">${esc(c)}</a>`+(open?items.map(x=>`<a class="it${here.id===x.id?' on':''}" href="#${x.id}">${esc(x.sh||x.t)}${known.has(x.id)?'<span class="ok"> ✓</span>':''}</a>`).join(''):'')}).join('')).join('')+`<a class="sj feat${$('#main').dataset.v==='feat'?' cur':''}" href="#feature-se"><span class="dot" style="background:var(--sc)"></span>特集：方程式の解き方</a>`;
   const p=$('#prog');
   if(here.s&&here.c){const its=NODES.filter(x=>x.s===here.s&&x.c===here.c),i=here.id?its.findIndex(x=>x.id===here.id)+1:0,k=its.filter(x=>known.has(x.id)).length;
     const name=SN[here.s].ch[here.c-1];
@@ -1952,12 +1957,59 @@ function homeView(){
   <pre id="tree2"></pre></div>`;
   $('#tree2').textContent=repoTree;
   graph($('#g'),order,null);
+  $('.lead').insertAdjacentHTML('afterend','<p style="margin:-12px 0 20px"><a href="#feature-se">特集：構造化学のシュレーディンガー方程式と解き方の型 →</a></p>');
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(c=>c.classList.toggle('on',c===b));const f=b.dataset.f;graph($('#g'),f==='all'?order:order.filter(o=>N[o].s===f),null)});
+}
+/* ---------- 特集：構造化学のシュレーディンガー方程式と解き方の類型 ---------- */
+const FEAT={
+ lead:R`構造化学の講義に出てくるシュレーディンガー方程式を1か所に集め、「どうやって解いたか」で6つの型に分けた。各カードの本文リンクから、導出の詳しい項目へ移れる。型の記号（A〜F）はこのページで付けたもので、資料にはない。`,
+ types:[
+  ['A','定数係数の2階微分方程式＋固定端の境界条件',R`ポテンシャルが一定の区間では $\psi''=-k^2\psi$ の形になり、一般解は $A\sin kx+B\cos kx$（または $e^{\pm ikx}$）。両端で $\psi=0$ を課すと $k$ がとびとびに決まり、エネルギーが量子化される。原型は古典的な弦（[[sc-sepvar]]、[[sc-string]]）。`,['sc-sepvar','sc-string','sc-box1d']],
+  ['B','周期的境界条件',R`回転では1周して同じ点に戻るので $\psi(\phi+2\pi)=\psi(\phi)$。一般解 $e^{\pm i\alpha\phi}$ にこれを課すと $\alpha$ が整数 $m$ になる。壁がなくても量子化が起こる例。`,['sc-rot2d','sc-lz']],
+  ['C','変数分離（独立な部分の和に分ける）',R`ハミルトニアンが独立な部分の和 $\hat H=\hat H_1+\hat H_2$ なら、波動関数は積、エネルギーは和になる（[[sc-separable]]）。直交座標（3次元の箱）、極座標（動径と角度）、重心運動と相対運動（2体問題 → 換算質量）の分離がこの型。分けた後の1変数方程式を A・B・D の型で解く。`,['sc-separable','sc-reduced','sc-box3d','sc-polar','sc-h-ham','sc-dof']],
+  ['D','漸近形を括り出して級数解 → 打ち切り条件で量子化',R`係数が変数を含む方程式では、まず遠方でのふるまい（例：$e^{-\beta x^2/2}$）を括り出し、残りをべき級数 $\sum a_j\xi^j$ で表す。漸化式が得られるが、無限級数のままだと発散して規格化できない。級数が有限で切れる条件から量子数が生まれ、残る多項式が特殊関数（エルミート、ルジャンドル、ラゲール）になる。`,['sc-ho','sc-rot3d','sc-h-radial']],
+  ['E','既に解いた方程式への帰着',R`形が同じなら答えも同じ。水素類似原子は $e^2\to Ze^2$、水素原子の角度部分は3次元剛体回転子、分子の振動はポテンシャル曲線の底を放物線とみた調和振動子、分子の回転は剛体回転子に帰着する。`,['sc-hlike','sc-h-ham','sc-vib','sc-rot-spec']],
+  ['F','厳密には解けない → 近似で解く',R`電子どうしの反発 $e^2/4\pi\varepsilon_0r_{12}$ があると変数分離できない。そこで (1) 核を止めて電子だけを考える（ボルン–オッペンハイマー近似）、(2) 電子1個ずつに分け、反発は有効核電荷に押し込める（独立粒子近似）、(3) 分子軌道を原子軌道の線形結合で近似し（LCAO）、変分原理でエネルギーを最小にする係数を選ぶ（永年方程式）。`,['sc-many-ham','sc-zeff','sc-h2p-ham','sc-lcao','sc-variation','sc-secular'] ]],
+ eqs:[
+  {t:'両端を固定した弦（古典・参考）',eq:R`\frac{\partial^2u}{\partial x^2}=\frac{1}{v^2}\frac{\partial^2u}{\partial t^2},\qquad u(0,t)=u(l,t)=0`,ty:'C＋A',q:'両端固定',r:R`f_n=\sin\frac{n\pi x}{l}`,ids:['sc-wave-eq','sc-sepvar','sc-string']},
+  {t:'1次元井戸型ポテンシャル中の粒子',eq:R`-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}=E\psi\ \ (0<x<L),\qquad \psi(0)=\psi(L)=0`,ty:'A',q:'壁で ψ = 0',r:R`E_n=\frac{n^2h^2}{8mL^2}\qquad \psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}{L}`,ids:['sc-box1d','sc-zpe','sc-polyene']},
+  {t:'3次元井戸型ポテンシャル中の粒子',eq:R`-\frac{\hbar^2}{2m}\left(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}\right)\psi=E\psi`,ty:'C＋A',q:'各方向の壁',r:R`E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}+\frac{n_z^2}{c^2}\right)`,ids:['sc-box3d','sc-separable']},
+  {t:'1次元調和振動子（2原子分子の振動）',eq:R`-\frac{\hbar^2}{2\mu}\frac{d^2\psi}{dx^2}+\frac12kx^2\psi=E\psi`,ty:'C（換算質量）＋D',q:'級数の打ち切り',r:R`E_v=\hbar\omega\left(v+\tfrac12\right)\qquad \psi_v\propto e^{-\beta x^2/2}H_v(\sqrt\beta x)`,ids:['sc-reduced','sc-ho','sc-tunnel']},
+  {t:'平面内の剛体回転子',eq:R`-\frac{\hbar^2}{2I}\frac{d^2\psi}{d\phi^2}=E\psi,\qquad \psi(\phi+2\pi)=\psi(\phi)`,ty:'B',q:'周期的境界条件',r:R`E_m=\frac{m^2\hbar^2}{2I}\qquad \psi_m=\frac{e^{im\phi}}{\sqrt{2\pi}}`,ids:['sc-rot2d','sc-lz']},
+  {t:'3次元の剛体回転子',eq:R`-\frac{\hbar^2}{2I}\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right)+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right]Y=EY`,ty:'C（θ と φ）＋B＋D',q:'φ は周期的境界条件、θ は級数の打ち切り（ルジャンドル）',r:R`E_l=\frac{l(l+1)\hbar^2}{2I}\qquad Y_{l,m}\propto P_l^{|m|}(\cos\theta)e^{im\phi}`,ids:['sc-polar','sc-rot3d','sc-l3d']},
+  {t:'水素原子',eq:R`\left[-\frac{\hbar^2}{2m_e}\nabla^2-\frac{e^2}{4\pi\varepsilon_0r}\right]\psi=E\psi`,ty:'C（動径と角度）＋E＋D',q:'角度部分は3次元回転子、動径は級数の打ち切り（ラゲール）',r:R`E_n=-\frac{m_ee^4}{8\varepsilon_0^2h^2}\frac{1}{n^2}\qquad \psi=R_{n,l}(r)Y_{l,m}(\theta,\phi)`,ids:['sc-h-ham','sc-h-radial','sc-h-qn']},
+  {t:'水素類似原子（He⁺, Li²⁺ など）',eq:R`\left[-\frac{\hbar^2}{2m_e}\nabla^2-\frac{Ze^2}{4\pi\varepsilon_0r}\right]\psi=E\psi`,ty:'E',q:'水素原子の解で e² → Ze²',r:R`E_n\propto-\frac{Z^2}{n^2}\qquad \text{大きさ}\propto\frac1Z`,ids:['sc-hlike']},
+  {t:'多電子原子（He など）',eq:R`\hat H=\hat h_1+\hat h_2+\frac{e^2}{4\pi\varepsilon_0r_{12}}\qquad \hat h_i=-\frac{\hbar^2}{2m_e}\nabla_i^2-\frac{Ze^2}{4\pi\varepsilon_0r_i}`,ty:'F',q:'電子間反発で分離できない → 独立粒子近似。各電子を有効核電荷 Z_eff の水素類似原子として扱う',r:R`E\approx\sum_i\varepsilon_i(Z_{\text{eff}})`,ids:['sc-many-ham','sc-zeff','sc-orb-energy']},
+  {t:'水素分子イオン H₂⁺',eq:R`\left[-\frac{\hbar^2}{2m_e}\nabla^2-\frac{e^2}{4\pi\varepsilon_0}\left(\frac{1}{r_A}+\frac{1}{r_B}-\frac{1}{R}\right)\right]\psi=E\psi`,ty:'F',q:'核を固定（BO 近似）→ LCAO＋変分 → 永年方程式',r:R`E_{1,2}=\frac{\alpha\pm\beta}{1\pm S}`,ids:['sc-h2p-ham','sc-lcao','sc-variation','sc-secular','sc-bonding']},
+  {t:'H₂ と2原子分子の分子軌道',eq:R`\hat H=\sum_i\hat h_i+\sum_{i<j}\frac{e^2}{4\pi\varepsilon_0r_{ij}}\qquad \hat h\,\psi=\varepsilon\psi\ \ (\text{独立粒子近似})`,ty:'F',q:'独立粒子近似で H₂⁺ 型の分子軌道に電子を詰める',r:R`\text{結合次数}=\frac{n_{\text{結合性}}-n_{\text{反結合性}}}{2}`,ids:['sc-h2','sc-mo-rules','sc-bond-order','sc-hetero-rules']},
+  {t:'2原子分子の運動（並進・回転・振動）',eq:R`\hat H\approx\hat H_{\text{並進}}+\hat H_{\text{回転}}+\hat H_{\text{振動}}`,ty:'C＋E',q:'回転は剛体回転子、振動は調和振動子に帰着',r:R`E_J=\frac{\hbar^2J(J+1)}{2I}\qquad E_v=\hbar\omega\left(v+\tfrac12\right)`,ids:['sc-dof','sc-vib','sc-rot-spec','sc-levels']}],
+ flow:R`**迷ったときの順番**
+
+- 1. 2体の問題なら、重心運動と相対運動に分け、換算質量 $\mu$ の1体問題にする（[[sc-reduced]]）。分子なら核を止める（[[sc-h2p-ham]]）。
+- 2. ハミルトニアンが座標ごとの和に分かれるか見る。分かれれば変数分離（型C）。座標は対称性に合わせて選ぶ（箱は直交座標、球対称は極座標 [[sc-polar]]）。
+- 3. 分けた1変数の方程式が定数係数なら三角関数・指数関数で解き、境界条件（型A・B）で量子化する。
+- 4. 係数が変数を含むなら、漸近形を括り出して級数解（型D）。級数が切れる条件が量子化。
+- 5. 既に解いた形なら、それを使う（型E）。
+- 6. 電子間反発などで分かれないときは近似（型F）。`
+};
+function featureView(){
+  cur='sc';here={s:null,c:null,id:null};$('#main').dataset.v='feat';side();
+  const ty=Object.fromEntries(FEAT.types.map(t=>[t[0],t]));
+  $('#main').innerHTML=`<div id="col"><span class="kind">特集・構造化学</span><h1>シュレーディンガー方程式と解き方の型</h1>
+  <div class="body"><p class="lead">${inline(FEAT.lead)}</p>
+  <h2>6つの解き方の型</h2>${FEAT.types.map(t=>`<div class="ftype"><div class="fhd"><span class="tag">${t[0]}</span>${esc(t[1])}</div>${rich(t[2])}<p class="fln">本文：${t[3].map(id=>chip(id)).join(' ')}</p></div>`).join('')}
+  <div class="fflow">${rich(FEAT.flow)}</div>
+  <h2>講義に出てくる方程式の一覧</h2>
+  ${FEAT.eqs.map((e,i)=>`<section class="fcard"><div class="fhd"><span class="no">${i+1}</span>${esc(e.t)}</div>
+   ${rich('$$'+e.eq+'$$')}
+   <dl><dt>型</dt><dd>${e.ty.split(/([A-F])/).map(x=>ty[x]?`<span class="tag" title="${esc(ty[x][1])}">${x}</span>`:esc(x)).join('')}</dd><dt>量子化・要点</dt><dd>${esc(e.q)}</dd><dt>結果</dt><dd>${tex('\\displaystyle '+e.r,false)}</dd><dt>本文</dt><dd>${e.ids.map(id=>chip(id)).join(' ')}</dd></dl></section>`).join('')}
+  <p class="cite">出典：『構造化学2026 配布資料』の第2〜11章（各カードの本文リンク先に、資料のページ・式番号を記載）。型の分類と「迷ったときの順番」はこのページで整理したもので、資料にはない。</p></div></div>`;
+  document.title='特集：シュレーディンガー方程式と解き方の型 — 統合教科書';scrollTo(0,0);
 }
 function route_(){
   hideTip();$('#pv').style.display='none';
   const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^ch-(\w+)-(\d+)$/);
-  if(N[h])readView(N[h].s,h);else if(m&&SN[m[1]]&&SN[m[1]].ch[m[2]-1])readView(m[1],h);else{shown=null;spy?.disconnect();homeView();side()}
+  if(h==='feature-se'){shown=null;spy?.disconnect();featureView()}else if(N[h])readView(N[h].s,h);else if(m&&SN[m[1]]&&SN[m[1]].ch[m[2]-1])readView(m[1],h);else{shown=null;spy?.disconnect();homeView();side()}
   document.body.classList.remove('open');
 }
 applyOpt();sets();route_();
