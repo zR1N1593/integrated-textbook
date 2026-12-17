@@ -14,6 +14,7 @@
 --bg:light-dark(#fcfcfb,#17171a);--ink:light-dark(#2b2b2b,#e6e5e0);--sub:light-dark(#6b6b67,#a9a8a2);--mute:light-dark(#8a8a86,#85847f);
 --line:light-dark(#ecebe7,#2a2a2e);--line2:light-dark(#d6d5cf,#3b3b40);--box:light-dark(#f5f5f2,#202024);--card:light-dark(#fff,#1d1d21);
 --cv:light-dark(#55598a,#a3a7d6);--ck:light-dark(#8a6a3f,#d2b082);--cf:light-dark(#3f6f6a,#8cc2bb);--ce:light-dark(#8a4f66,#d49ab0);--warn:light-dark(#a0603a,#d99a72);
+--fg1:light-dark(#2f6db0,#7fb0e6);--fg2:light-dark(#c2553a,#ec8f74);--fg3:light-dark(#2f8a57,#7fd0a0);
 --qm:#8f7aa8;--sc:#a87a6f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -57,6 +58,14 @@ body.nonav #navbtn{display:block}
 h1{margin:2px 0 10px;font-size:28px;line-height:1.4;font-weight:700}
 .gist{margin:0 0 28px;color:var(--sub)}
 .body p{margin:0 0 14px}.body ul{margin:0 0 14px;padding-left:1.3em}
+.fig{margin:24px 0;padding:14px 10px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font:13px "Noto Sans JP",system-ui,sans-serif}.fig svg.mo{font-size:15px}
+.fig svg text{fill:var(--ink)}.fig svg .ax{fill:var(--sub)}.fig svg .sm,.fig svg .note{font-size:11px;fill:var(--sub)}.fig svg .hd{font-weight:700}
+.fig .frame{fill:none;stroke:var(--line2)}.fig .tick{stroke:var(--sub)}.fig .guide{stroke:var(--mute);stroke-dasharray:4 4}
+.fig .lv{stroke:var(--ink);stroke-width:2}.fig .nbt{fill:var(--mute)!important}.fig .cor{stroke:var(--mute);stroke-dasharray:3 3}
+.fig .el{stroke:var(--fg1);stroke-width:1.6;fill:none}.fig .brk{stroke:var(--sub);fill:var(--card)}
+.fig figcaption{margin-top:10px;font-size:13px;line-height:1.7;color:var(--sub)}.fig .fsrc{display:block;margin-top:4px;color:var(--mute)}
+.cite{font-size:13px;color:var(--mute);border-left:2px solid var(--line2);padding-left:10px}
 .eq{margin:22px 0;padding:18px 12px;background:var(--box);border-radius:8px;overflow-x:auto}
 .eq .katex{font-size:1.06em}
 .eq.multi{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 40px}
@@ -606,6 +615,40 @@ $$\frac{1}{\cv{\lambda}}=\ck{R}\left(\frac{1}{\ck{m}^2}-\frac{1}{\ck{n}^2}\right
 
 この「とびとびさ」は古典論では説明できない（[[sc-classical-limit]]）。説明は [[sc-bohr]] で与えられる。`,
  src:[['資料','1.1 配布資料 p.1–4（図1.4–1.5、表1.1）']]},
+{id:'sc-young',s:'sc',c:1,k:'実験',t:'ヤングの実験：光は波動',sh:'ヤングの実験',
+ g:'2つのスリットを通った光がスクリーンに明暗の縞をつくる。縞ができるには、回折（スリットの後ろで広がる）と干渉（2つの波の重なり）の両方が必要。',
+ sym:[['ck',R`d`,'スリット間隔'],['cv',R`\theta`,'スクリーン上の点を見る角度'],['ck',R`\lambda`,'光の波長'],['ck',R`m`,'整数']],
+ body:R`17世紀後半にホイヘンスが唱えた「光は波動」という考えは、19世紀初頭のヤングの実験で実証された。光源からの光を2つのスリットに通すと、反対側のスクリーンに明暗の縞模様が現れる。
+
+**回折の役割**：光がまっすぐ進むだけなら、スクリーンにはスリットの形をした2本の明線が映るだけで、2つのスリットからの光は重ならない。スリットの後ろで波が回り込んで広がる（回折）ので、2つのスリットからの光がスクリーン上の同じ点に届く。
+
+**干渉の役割**：回折だけを考えると、スクリーンの中央が最も明るく外側ほど徐々に暗くなるだけで、縞はできない。同じ点に届いた2つの波の山と山がそろえば強め合い（明）、山と谷なら打ち消し合って（暗）、縞模様になる。
+
+縞の位置の目安（本サイトによる補足。資料にはこの式はない）：2つのスリットからの道のりの差 $\ck d\sin\cv\theta$ が
+
+$$\ck d\sin\cv\theta=\ck m\ck\lambda\quad(\text{明}),\qquad \ck d\sin\cv\theta=\left(\ck m+\tfrac12\right)\ck\lambda\quad(\text{暗})$$
+
+粒子の流れ（古典的な粒）では縞を説明できないことが「光は波動」の決め手になった。のちに電子でも同じ縞が観測され（[[sc-debroglie]]、量子論の [[ex-double]]）、光も電子も粒子と波動の両面をもつことが分かる。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.5（§1.2.1、図1.6 とその説明文）。図1.6 の画像は手元のテキスト版では読めないため、図の内容は説明文から再構成した。`,
+ deps:[],same:['ex-double'],src:[['資料','1.2.1 配布資料 p.5（図1.6）']]},
+{id:'sc-cathode',s:'sc',c:1,k:'実験',t:'陰極線：電子の発見',sh:'陰極線',
+ g:'低圧の放電管で陰極から出る「何か」は電場・磁場で曲がる。電荷をもつ粒子と考えたトムソンが比電荷を測り、材料によらない一定値だったことから電子が見つかった。',
+ sym:[['cv',R`q,\ m`,'粒子の電荷・質量'],['cv',R`\boldsymbol v`,'粒子の速度'],['ck',R`\boldsymbol E,\ \boldsymbol B`,'電場・磁場']],
+ body:R`19世紀後半、気体の圧力を十分に下げた放電管（ガイスラー管、クルックス管）の実験から、陰極から“何か”が出ていることが分かった。陰極と陽極側のガラス面の間に十字形の障害物を置くと、陰極線が当たって緑色に光るガラス面に十字の影ができる（図1.7）。陰極線は陰極から直進している。
+
+**電場・磁場による偏向**：何もかけなければ陰極線はまっすぐ進み、電場をかけても磁場をかけても曲がる（図1.8）。電荷 $\cv q$、速度 $\cv{\boldsymbol v}$ の粒子が受ける力は（本サイトによる補足）
+
+$$\boldsymbol F=\cv q\ck{\boldsymbol E}\qquad \boldsymbol F=\cv q\,\cv{\boldsymbol v}\times\ck{\boldsymbol B}$$
+
+電場では電場の向き（負電荷なら逆向き）に、磁場では進行方向と磁場の両方に垂直な向きに力を受けて曲がる。
+
+**荷電粒子と判断する根拠**：電荷をもたないもの（光や中性の粒子）は電場・磁場で曲がらないので、曲がること自体が「電荷をもつ」ことを示す。トムソンは陰極線を荷電粒子と仮定して定量的な実験を進め、1897年に比電荷 $q/m$（電荷/質量）を決めた。その値は **電極の材質や管内の気体の種類によらず一定** であり、どんな物質にも共通に含まれる粒子だと分かった。これが電子である。
+
+この電子が、光を当てると金属から飛び出す（[[sc-photoelectric]]）。量子論側では、電子の波としての性質を [[ex-double]]、スピンを [[ex-sg]] で扱う。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.5（§1.2.2、脚注6）、PDF p.6（図1.7、図1.8 の説明文）。図の画像は手元のテキスト版では読めないため、説明文から再構成した。力の式は資料にはなく本サイトで追加。偏向の向き（上下・左右）は図が読めないため記していない。`,
+ deps:[],src:[['資料','1.2.2 配布資料 p.5–6（図1.7–1.8）']]},
 {id:'sc-photoelectric',s:'sc',c:1,k:'実験',t:'光電効果と光量子仮説',sh:'光電効果',
  g:'電子が飛び出すかは光の強さでなく振動数で決まる。光はエネルギー hν の粒（光子）の集まり。',
  sym:[['ck',R`h`,'プランク定数'],['cv',R`\nu`,'光の振動数'],['ck',R`W`,'仕事関数'],['ce',R`E_p`,'飛び出す電子の運動エネルギー']],
@@ -697,9 +740,21 @@ $$\frac{\ck h}{\ce\lambda}\cv r=\ck n\frac{\ck h}{2\pi}\quad\Longrightarrow\quad
 
 $$\frac{\partial^2\cv u}{\partial x^2}=\frac{1}{\ck v^2}\frac{\partial^2\cv u}{\partial t^2},\qquad \ck v=\sqrt{\ck T/\ck\rho}$$
 
-が得られる。自然長0のばねでつながった質点の列として弦をモデル化しても、同じ方程式になる。正弦進行波 $u=A\sin 2\pi\nu(t-x/v)$ はこの方程式を満たす。`,
+が得られる。自然長0のばねでつながった質点の列として弦をモデル化しても、同じ方程式になる。正弦進行波 $u=A\sin 2\pi\nu(t-x/v)$ はこの方程式を満たす。
+
+**質点列モデルでの導出**（§2.1.2）：弦を、間隔 $\Delta x$ で並んだ質量 $m=\ck\rho\Delta x$ の質点が自然長0のばね（ばね定数 $k$）でつながったものと考える。張力は $T=k\Delta x$。位置 $x$ の質点について、右隣との変位の差を $\Delta u_1=u(x+\Delta x,t)-u(x,t)$、左隣との差を $\Delta u_2=u(x,t)-u(x-\Delta x,t)$ とする。右のばねの力の大きさは $|T_1|=k\sqrt{\Delta u_1^2+\Delta x^2}$ で、その垂直成分は $|T_1|\cdot\Delta u_1/\sqrt{\Delta u_1^2+\Delta x^2}=k\Delta u_1$（自然長0なので長さがそのまま力に比例し、平方根が消える）。左も同様なので
+
+$$F_\perp=k\Delta u_1-k\Delta u_2=\ck T\frac{\Delta u_1}{\Delta x}-\ck T\frac{\Delta u_2}{\Delta x}\quad(2.9)$$
+
+（水平成分は左右で打ち消し合い $F_\parallel=0$）。$\Delta u_1/\Delta x$、$\Delta u_2/\Delta x$ は、それぞれ隣り合う2質点を結ぶ直線の傾きで、$\Delta x$ が波長より十分小さければ中間点 $x+\Delta x/2$ と $x-\Delta x/2$ での傾き $\partial u/\partial x$ で置き換えられる（式(2.10)）。運動方程式 $m\,\partial^2u/\partial t^2=F_\perp$（式(2.11)）の両辺を $T\Delta x$ で割ると
+
+$$\frac{1}{\Delta x}\left[\left(\frac{\partial u}{\partial x}\right)_{x+\Delta x/2}-\left(\frac{\partial u}{\partial x}\right)_{x-\Delta x/2}\right]=\frac{\ck\rho}{\ck T}\frac{\partial^2u}{\partial t^2}$$
+
+左辺は「傾きの差 ÷ 間隔」、つまり傾きの変化率。$\Delta x\to0$ の極限でこれは2階微分 $\partial^2u/\partial x^2$ になり、$v^2=T/\rho$ の波動方程式（式(2.6)）が得られる。隣どうしの力の **差** が、曲がり具合（2階微分）として現れるのがポイント。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.21–23（§2.1.2、式(2.7)–(2.11)、図2.2）。記号 $\Delta u_1,\Delta u_2$ は資料と同じ定義。`,
  proof:[R`微小区間に働く垂直方向の力 $F_\perp\simeq T\left[(\partial u/\partial x)_{x+dx/2}-(\partial u/\partial x)_{x-dx/2}\right]=T\frac{\partial^2u}{\partial x^2}dx$。`,R`質量 $\rho\,dx$、加速度 $\partial^2u/\partial t^2$ で運動方程式を立てる。`,R`両辺を $T\,dx$ で割れば波動方程式。`],
- src:[['資料','2.1.1–2.1.2 配布資料 p.18–22（図2.1–2.2）']]},
+ src:[['資料','2.1.1–2.1.2 配布資料 p.18–23（式(2.6)–(2.11)、図2.1–2.2）']]},
 {id:'sc-sepvar',s:'sc',c:2,k:'概念',t:'変数分離と2階線形微分方程式',sh:'変数分離',
  g:'u(x,t) = f(x)g(t) と積に分けると、偏微分方程式が1変数の常微分方程式2本になる。波になるのは分離定数が負のときだけ。',
  sym:[['cf',R`f(x),g(t)`,'1変数の関数'],['ck',R`k=-\alpha^2`,'分離定数']],
@@ -824,9 +879,41 @@ $\ck\beta=\sqrt{k\mu}/\hbar$、$\cv\xi=\sqrt\beta\,x$、$\psi=e^{-\xi^2/2}\cf{H(
 
 $$\ce{E_v}=\hbar\ck\omega\left(v+\tfrac12\right),\quad \ck\omega=\sqrt{\ck k/\ck\mu},\qquad \ce{\psi_0(x)}=\left(\frac{\ck\beta}{\pi}\right)^{1/4}e^{-\ck\beta \cv x^2/2}\quad(v=0,1,2,\dots)$$
 
-準位の間隔はいつも $\hbar\omega$。$v$ が大きいほど存在確率は転回点付近で大きくなり、古典的な振動子の分布に近づく。`,
+準位の間隔はいつも $\hbar\omega$。$v$ が大きいほど存在確率は転回点付近で大きくなり、古典的な振動子の分布に近づく。
+
+**規格化された波動関数の一般形**（資料の式(3.42)）
+
+$$\ce{\psi_v(x)}=\left[\left(\frac{\ck\beta}{\pi}\right)^{1/2}\frac{1}{v!\,2^v}\right]^{1/2}e^{-\ck\beta \cv x^2/2}\,\cf{H_v}(\sqrt{\ck\beta}\,\cv x),\qquad \ck\beta=\frac{\sqrt{\ck k\ck\mu}}{\hbar}$$
+
+エルミート多項式は $H_0=1$、$H_1=2\xi$、$H_2=4\xi^2-2$、$H_3=8\xi^3-12\xi$、…。$v=0,1,2$ を代入すると
+
+$$\psi_0=\left(\frac{\beta}{\pi}\right)^{1/4}e^{-\beta x^2/2}\qquad \psi_1=\left(\frac{\beta}{\pi}\right)^{1/4}\sqrt2\,\sqrt\beta\,x\,e^{-\beta x^2/2}\qquad \psi_2=\left(\frac{\beta}{\pi}\right)^{1/4}\frac{2\beta x^2-1}{\sqrt2}\,e^{-\beta x^2/2}$$
+
+$\psi_1$ は資料の式(3.41) $\sqrt{1/2}\,(\beta/\pi)^{1/4}(2\sqrt\beta x)e^{-\beta x^2/2}$ と同じもの。$\psi_2$ は $H_2$ を一般形に入れて本サイトで整理した（係数 $[1/(2!\,2^2)]^{1/2}=1/\sqrt8$）。
+
+**偶奇性**：$H_v(-\xi)=(-1)^vH_v(\xi)$ でガウス関数は偶関数なので $\psi_v(-x)=(-1)^v\psi_v(x)$。$\psi_0,\psi_2$ は偶関数、$\psi_1$ は奇関数。節の数は $v$ 個。
+
+**規格化を積分で確かめる**。ガウス積分（全区間）
+
+$$\int_{-\infty}^{\infty}e^{-\beta x^2}dx=\sqrt{\frac{\pi}{\beta}}\qquad \int_{-\infty}^{\infty}x^2e^{-\beta x^2}dx=\frac{1}{2\beta}\sqrt{\frac{\pi}{\beta}}\qquad \int_{-\infty}^{\infty}x^4e^{-\beta x^2}dx=\frac{3}{4\beta^2}\sqrt{\frac{\pi}{\beta}}$$
+
+（前の2つは資料の半区間の公式 $\int_0^\infty e^{-\alpha^2x^2}dx=\sqrt\pi/2\alpha$、$\int_0^\infty x^2e^{-\alpha x^2}dx=\frac14\sqrt{\pi/\alpha^3}$ を2倍したもの。3つ目は資料にはなく、本サイトで追加）を使うと
+
+$$\int|\psi_0|^2dx=\sqrt{\frac{\beta}{\pi}}\sqrt{\frac{\pi}{\beta}}=1\qquad \int|\psi_1|^2dx=\sqrt{\frac{\beta}{\pi}}\cdot2\beta\cdot\frac{1}{2\beta}\sqrt{\frac{\pi}{\beta}}=1$$
+
+$$\begin{aligned}\int|\psi_2|^2dx&=\frac12\sqrt{\frac{\beta}{\pi}}\int(4\beta^2x^4-4\beta x^2+1)e^{-\beta x^2}dx\\&=\frac12(3-2+1)=1\end{aligned}$$
+
+**直交性を積分で確かめる**。$\psi_0\psi_1$、$\psi_1\psi_2$ は奇関数なので、対称な区間で積分すると0。偶関数どうしの $\psi_0\psi_2$ は計算が要る。
+
+$$\begin{aligned}\int\psi_0\psi_2\,dx&=\frac{1}{\sqrt2}\sqrt{\frac{\beta}{\pi}}\int(2\beta x^2-1)e^{-\beta x^2}dx\\&=\frac{1}{\sqrt2}\sqrt{\frac{\beta}{\pi}}\left(2\beta\cdot\frac{1}{2\beta}-1\right)\sqrt{\frac{\pi}{\beta}}=0\end{aligned}$$
+
+異なる固有値をもつ固有関数は直交する、という一般論（[[sc-eigen]]）の具体例になっている。
+
+**演習II との対応**：『演習問題 II』の演習1・2 はここ（一般形・$v=0,1,2$・偶奇性・規格化・直交性）を参照。演習問題 II の本文は手元になく未照合なので、対応は依頼時の指定による。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.54（§3.6.3、式(3.40)(3.41)と積分公式）、PDF p.55（式(3.42)、エルミート多項式 $H_0$〜$H_5$、§3.6.4）、PDF p.56（図3.14、式(3.43)）。$\psi_2$ の具体形、$x^4$ の積分、規格化・直交性の計算は本サイトで追加。`,
  proof:[R`級数 $H=\sum a_j\xi^j$ を代入し、各次数の係数を0とおくと漸化式 $a_{n+2}=-\frac{\epsilon-1-2n}{(n+2)(n+1)}a_n$。`,'無限級数のままだと発散して規格化できない。',R`級数が切れる条件 $\epsilon=2v+1$ から $E=\epsilon k/2\beta=\hbar\omega(v+\frac12)$。`],
- deps:['sc-tise','sc-reduced','sc-born'],src:[['資料','3.6.2–3.6.4 配布資料 p.49–56（図3.13–3.14）']]},
+ deps:['sc-tise','sc-reduced','sc-born'],src:[['資料','3.6.2–3.6.4 配布資料 p.49–56（式(3.40)–(3.43)、図3.13–3.14）']]},
 {id:'sc-tunnel',s:'sc',c:5,k:'概念',t:'転回点の外側とトンネル効果',sh:'トンネル効果',
  g:'量子の粒子はエネルギーが足りない領域にもしみ出す。v=0 の振動子は約16%の確率で古典的な転回点の外にいる。',
  sym:[['cf',R`U`,'ポテンシャル'],['ck',R`E,\mu`,'エネルギー・質量'],['cv',R`x`,'位置']],
@@ -851,8 +938,46 @@ $$-\frac{\hbar^2}{2\ck I}\frac{d^2\cv\psi}{d\cv\phi^2}=E\cv\psi$$
 
 $$\ce{\psi_m(\phi)}=\frac{1}{\sqrt{2\pi}}e^{i\ck m\cv\phi},\qquad \ce{E_m}=\frac{\ck m^2\hbar^2}{2\ck I}\qquad(\ck m=0,\pm1,\pm2,\dots)$$
 
-$\psi_{-m}(\phi)=\psi_m(-\phi)$ なので、$\pm m$ はエネルギーの等しい右回り・左回りの回転（縮重）。`,
- deps:['sc-tise','sc-reduced'],src:[['資料','3.7.1–3.7.3 配布資料 p.59–64（図3.19）']]},
+$\psi_{-m}(\phi)=\psi_m(-\phi)$ なので、$\pm m$ はエネルギーの等しい右回り・左回りの回転（縮重）。
+
+**途中式1：微分方程式から $\alpha$ を得る**。式(3.56)を書き直すと
+
+$$\frac{d^2\psi}{d\phi^2}=-\frac{2\ck IE}{\hbar^2}\psi\qquad(\ck I=\mu r^2)$$
+
+2回微分して元の関数の負の定数倍になるのは指数関数 $e^{\pm i\alpha\phi}$。$\psi=e^{i\alpha\phi}$ を代入すると $-\alpha^2=-2IE/\hbar^2$ なので
+
+$$\alpha=\frac{\sqrt{2\ck IE}}{\hbar},\qquad \psi(\phi)=Ae^{i\alpha\phi}+Be^{-i\alpha\phi}\quad(3.57)$$
+
+これは波動方程式を変数分離した式（[[sc-sepvar]] の式(2.13)）と同じ形。
+
+**途中式2：周期的境界条件から $m$ が整数**。1周（$2\pi$）回ると同じ点に戻るので波動関数は1価：$\psi(\phi+2\pi)=\psi(\phi)$。
+
+$$\psi(\phi+2\pi)=Ae^{i\alpha\phi}e^{2\pi i\alpha}+Be^{-i\alpha\phi}e^{-2\pi i\alpha}$$
+
+これが $\psi(\phi)$ に等しいためには $e^{2\pi i\alpha}=\cos2\pi\alpha+i\sin2\pi\alpha=1$、すなわち $\alpha$ が整数。これを $m=0,\pm1,\pm2,\dots$ と書くと $E_m=m^2\hbar^2/2I$（$\alpha=\sqrt{2IE}/\hbar$ を $E$ について解いても同じ）。
+
+**途中式3：縮重した $\pm m$ と係数の決め方**。$m=\pm l$ が独立な状態として共存するには直交が必要で、資料は同じ $A,B$ をもつ $\psi_{\pm l}$ について
+
+$$\int_0^{2\pi}\psi_{-l}^*\psi_{+l}\,d\phi=2\pi(A^*B+B^*A)=0\ \ (3.60)\qquad \int_0^{2\pi}|\psi_m|^2d\phi=2\pi(|A|^2+|B|^2)=1\ \ (3.61)$$
+
+を課し、最も簡単な $B=0$、$A=1/\sqrt{2\pi}$（正の実数）を選んで式(3.62)–(3.64)の $e^{im\phi}/\sqrt{2\pi}$ を得る。
+
+**途中式4：cos 型・sin 型を作る**（本サイトによる補足。資料 pp.63–65 には cos・sin 型の記述はない）。$m\ne0$ では $\psi_m$ と $\psi_{-m}$ が同じ $E_m$ をもつので、その線形結合も同じ $E_m$ の固有関数になる。和と差をとると
+
+$$\psi_m^{c}=\frac{\psi_m+\psi_{-m}}{\sqrt2}=\frac{\cos m\phi}{\sqrt\pi}\qquad \psi_m^{s}=\frac{\psi_m-\psi_{-m}}{\sqrt2\,i}=\frac{\sin m\phi}{\sqrt\pi}$$
+
+規格化と直交性を積分で確認する（$m\ne0$）。
+
+$$\int_0^{2\pi}\frac{\cos^2m\phi}{\pi}d\phi=\frac1\pi\int_0^{2\pi}\frac{1+\cos2m\phi}{2}d\phi=1\qquad \int_0^{2\pi}\frac{\sin^2m\phi}{\pi}d\phi=1\qquad \int_0^{2\pi}\frac{\cos m\phi\,\sin m\phi}{\pi}d\phi=\frac{1}{2\pi}\int_0^{2\pi}\sin2m\phi\,d\phi=0$$
+
+指数型どうしも $\int_0^{2\pi}\psi_m^*\psi_{m'}d\phi=\frac{1}{2\pi}\int_0^{2\pi}e^{i(m'-m)\phi}d\phi=\delta_{mm'}$ で正規直交。$m=0$ は $\psi_0=1/\sqrt{2\pi}$ の1つだけで縮重しない。
+
+cos 型・sin 型は実関数で、エネルギーの固有関数だが、角運動量 $\hat L_z=-i\hbar\,d/d\phi$（[[sc-lz]]）の固有関数ではない（$\hat L_z\cos m\phi\propto\sin m\phi$）。回転の向きが決まらない定在波で、井戸の中の粒子の $\sin$ が運動量の固有関数でないこと（[[sc-uncert]]）と同じ構図。
+
+**演習II との対応**：『演習問題 II』の設問4〜6 はここ（$\alpha$ の導出・周期的境界条件・$\pm m$ の縮重と cos/sin 型・規格化と直交性）を参照。演習問題 II の本文は手元になく未照合なので、対応は依頼時の指定による。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.63（§3.7.2–3.7.3、式(3.56)–(3.59)）、PDF p.64（式(3.60)–(3.64)）、PDF p.65（$\psi_{-m}(\phi)=\psi_m(-\phi)$ の解釈）。cos・sin 型の構成とその積分は本サイトで追加。`,
+ deps:['sc-tise','sc-reduced','sc-sepvar'],src:[['資料','3.7.1–3.7.3 配布資料 p.59–65（式(3.56)–(3.64)、図3.19）']]},
 {id:'sc-lz',s:'sc',c:6,k:'定理',t:'角運動量の z 成分 L̂z',sh:'角運動量 Lz',
  g:'L̂z = −iℏ ∂/∂φ。平面回転の波動関数はその固有関数で、角運動量は ℏ の整数倍 mℏ に量子化される。',
  sym:[['cf',R`\hat L_z`,'角運動量演算子'],['cv',R`\mathbf r,\mathbf p`,'位置・運動量'],['ck',R`m`,'量子数'],['ce',R`L_z`,'角運動量の z 成分']],
@@ -900,7 +1025,7 @@ $$\int\psi_n^*\hat A\psi_m\,d\tau=\left(\int\psi_m^*\hat A\psi_n\,d\tau\right)^*
 量子論の講義の観測量と期待値（[[ax-4]]）、随伴・エルミート（[[def-adjoint]]）にあたる。`,
  deps:['sc-eigen','sc-ho'],same:['ax-4','def-adjoint'],src:[['資料','4.4 配布資料 p.70–72']]},
 {id:'sc-uncert',s:'sc',c:7,k:'定理',t:'不確定性原理と交換関係',sh:'不確定性原理',
- g:'演算子が交換しない物理量は同時に正確には決まらない。位置と運動量では Δq Δp ≥ ℏ/2。',
+ g:'演算子が交換しない物理量は同時に正確には決まらない。位置と運動量では Δq Δp ≥ ℏ/2。井戸の中の1つの n の状態で決まるのはエネルギーで、運動量は ±nπℏ/L の重ね合わせ。',
  sym:[['cf',R`\hat A,\hat B,\ [\hat A,\hat B]`,'演算子・交換関係'],['ce',R`\sigma_A,\sigma_B`,'ばらつき（標準偏差）'],['ck',R`\hbar`,'定数']],
  body:R`ばらつきは $\sigma_A=\sqrt{\langle A^2\rangle-\langle A\rangle^2}$。調和振動子の基底状態 [[sc-expect]] では $\sigma_x\sigma_p=\hbar/2$ になる。一般に
 
@@ -908,11 +1033,29 @@ $$\ce{\sigma_A}\ce{\sigma_B}\ \ge\ \frac{\left|\int\psi^*[\cf{\hat A},\cf{\hat B
 
 $[\hat A,\hat B]=0$（可換）なら両方を同時に厳密に決められる。
 
-**イメージ**：箱の中の1つの $n$ の状態は運動量が決まっていて位置が全く分からない。異なる $n$ の波動関数を重ね合わせると、運動量に幅が出る代わりに位置がはっきりする。
+**井戸の中の粒子で確かめる（訂正）**：[[sc-box1d]] の1つの $n$ の状態で厳密に決まっているのは **エネルギー** であって、運動量ではない。固有関数（式(3.22)）$\psi_n=\sqrt{2/L}\,\sin(n\pi x/L)$ に運動量演算子 $\hat p_x=-i\hbar\,d/dx$ を作用させると
+
+$$\hat p_x\psi_n=-i\hbar\frac{n\pi}{L}\sqrt{\frac2L}\cos\frac{n\pi x}{L}\ \ne\ (\text{定数})\times\psi_n$$
+
+正弦波が余弦波に変わり、元の関数に比例しないので、$\psi_n$ は運動量の固有関数ではない。一方、もう一度作用させると元に戻る。
+
+$$\hat p_x^2\psi_n=\left(\frac{n\pi\hbar}{L}\right)^2\psi_n,\qquad \hat H\psi_n=\frac{\hat p_x^2}{2m}\psi_n=E_n\psi_n$$
+
+つまり決まっているのは $p^2$（したがって $E_n$）で、向き（符号）は決まらない。オイラーの式で $\sin kx=(e^{ikx}-e^{-ikx})/2i$（$k=n\pi/L$）と書けば、$+\hbar k$ と $-\hbar k$ の進行波が同じ重みで重なった定在波であることが分かる。実際 $\langle p\rangle=0$、$\langle p^2\rangle=(n\pi\hbar/L)^2$ なので $\sigma_p=n\pi\hbar/L\ne0$。さらに波動関数は井戸の外で0に切れているので、厳密には運動量の分布は $\pm n\pi\hbar/L$ を中心に幅（およそ $h/L$）をもつ2つの山になる。
+
+**位置の分布もこれと整合する**：$|\psi_n|^2=(2/L)\sin^2(n\pi x/L)$ は井戸全体に広がる。$\langle x\rangle=L/2$、$\sigma_x^2=L^2\left(\frac1{12}-\frac1{2n^2\pi^2}\right)$ で、位置が「全く分からない」わけではなく、井戸の幅程度にぼやけている。積をとると
+
+$$\sigma_x\sigma_p=\hbar\sqrt{\frac{n^2\pi^2}{12}-\frac12}\ \ge\ 0.57\hbar\ >\ \frac{\hbar}{2}$$
+
+で、どの $n$ でも不確定性関係を満たす（$n$ が大きいほど $\sigma_p$ が増えて積も大きい）。
+
+**異なる $n$ を重ね合わせると**（資料の図4.1(b)、$n=32,36,40,44,48$ の和）：波が一部で強め合い、位置の広がり $\sigma_x$ が小さくなる。そのかわり $|p|$（エネルギー）の値にも幅が出て、運動量の分布が広がる。この状態はもうエネルギーの固有状態でもない。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.77–78（§4.5、式(4.14)、図4.1）、固有関数は PDF p.42 の式(3.22)。資料 p.77 には「運動量 p が厳密に決まっているとすれば…単一の量子数 n で表される」という説明があるが、上のとおり単一の $n$ で確定するのはエネルギー（と $p^2$）なので、本サイトでは訂正して記述した。$\sigma_x$、$\sigma_p$ の式は本サイトでの計算。
 
 量子論の講義の [[thm-4]]（ケナード–ワイル–ロバートソン）と [[thm-xp]] と同じ内容。証明の道具が違う（こちらは実数 $\lambda$ の2次式の非負性）。`,
  proof:[R`$\hat\sigma_A=\hat A-\langle A\rangle$ とし、任意の実数 $\lambda$ で $\int|(\lambda\hat\sigma_A+i\hat\sigma_B)\psi|^2d\tau\ge0$。`,R`展開すると $\lambda^2\langle\sigma_A^2\rangle+\lambda\langle C\rangle+\langle\sigma_B^2\rangle\ge0$、$\hat C=i[\hat\sigma_A,\hat\sigma_B]$。`,R`すべての $\lambda$ で成り立つ条件（判別式）から $\sigma_A^2\sigma_B^2\ge\langle C\rangle^2/4$。`,R`$[\hat\sigma_A,\hat\sigma_B]=[\hat A,\hat B]$ を使えば完成。`],
- deps:['sc-expect'],same:['thm-4','thm-xp'],src:[['資料','4.5 配布資料 p.73–77（図4.1）']]},
+ deps:['sc-expect','sc-box1d'],same:['thm-4','thm-xp'],src:[['資料','4.5 配布資料 p.73–78（式(4.14)–(4.18)、図4.1）']]},
 {id:'sc-box3d',s:'sc',c:8,k:'例',t:'3次元井戸型ポテンシャル中の粒子',sh:'3次元の箱',
  g:'3方向に分離でき、エネルギーは各方向の和。立方体だと (2,1,1),(1,2,1),(1,1,2) のように縮重する。',
  sym:[['ck',R`a,b,c,\ n_x,n_y,n_z`,'辺の長さ・量子数'],['cv',R`x,y,z`,'位置'],['ce',R`E,\ \psi`,'エネルギー・波動関数']],
@@ -973,7 +1116,7 @@ $$-\hbar^2\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\th
 
 これは3次元の剛体回転子 [[sc-rot3d]] と同じ方程式なので、解は球面調和関数 $Y_{l,m}$、定数は $C=\hbar^2l(l+1)$（$l=0,1,2,\dots$、$|m|\le l$）。残る動径部分は [[sc-h-radial]] で解く。`,
  proof:[R`ラプラシアンを極座標で書いた方程式の両辺に $r^2$ を掛ける。`,R`$\psi=f(r)g(\theta,\phi)$ を代入し、$fg$ で割る。`,R`$r$ だけの項と $(\theta,\phi)$ だけの項の和が常に0なので、それぞれ $-C$ と $C$ に等しい。`,R`角度の式は回転子の式と同一なので $C=\hbar^2l(l+1)$、$g=Y_{l,m}$。`],
- deps:['sc-polar','sc-rot3d','sc-separable','sc-tise'],src:[['資料','6.1–6.2.2 配布資料 p.102–104']]},
+ deps:['sc-polar','sc-rot3d','sc-separable','sc-tise'],src:[['資料','6.1–6.2.2 配布資料 p.103–105']]},
 {id:'sc-h-radial',s:'sc',c:10,k:'定理',t:'動径方程式の解とエネルギー準位',sh:'水素原子のエネルギー',
  g:'動径方程式はラゲールの微分方程式になり、級数が途中で切れる条件から主量子数 n が生まれる。エネルギーは n だけで決まり、ボーアの結果と一致する。',
  sym:[['cv',R`r,\ \rho`,'距離・無次元化した距離'],['ck',R`n,l,a_0`,'主量子数・方位量子数・ボーア半径'],['cf',R`L^{2l+1}_{n+l}`,'ラゲールの陪多項式'],['ce',R`R_{n,l}(r),\ E_n`,'動径波動関数・エネルギー']],
@@ -991,7 +1134,7 @@ $$\ce{R_{n,l}(r)}=C_{n,l}\,\cv r^{\ck l}e^{-r/n\ck{a_0}}\,\cf{L^{2l+1}_{n+l}}\!\
 
 例：$R_{1,0}=2a_0^{-3/2}e^{-r/a_0}$、$R_{2,0}=\frac{1}{\sqrt8}a_0^{-3/2}(2-r/a_0)e^{-r/2a_0}$。エネルギーは [[sc-bohr]] の古典モデル＋量子仮説の答えと完全に一致し、$n\to\infty$ で0に近づく（準位の間隔は上ほど狭い）。`,
  proof:[R`$\rho=2\kappa r$ で変数を変え、係数を $\kappa,\lambda$ でまとめる。`,R`$S=\rho^le^{-\rho/2}L$ を代入して整理するとラゲール方程式になる。`,R`$L=\sum a_j\rho^j$ を入れると $a_{j+1}=\frac{(l+1-\lambda)+j}{(j+1)(j+2+2l)}a_j$。`,R`級数が切れる条件 $\lambda-l-1=0,1,2,\dots$ から $\lambda=n$ は自然数、$l\le n-1$。`,R`$\kappa=1/(na_0)$ を $E=-\hbar^2\kappa^2/2m$ に入れると $E_n$。`],
- deps:['sc-h-ham','sc-ho','sc-bohr'],src:[['資料','6.2.3 配布資料 p.104–112（表6.1）']]},
+ deps:['sc-h-ham','sc-ho','sc-bohr'],src:[['資料','6.2.3 配布資料 p.105–113（表6.1）']]},
 {id:'sc-h-qn',s:'sc',c:10,k:'定義',t:'水素原子の波動関数と3つの量子数',sh:'量子数と軌道名',
  g:'波動関数は (n, l, m) の3つで決まり、それを「軌道」と呼ぶ。名前は n と l だけで付け（1s, 2p…）、同じ n の軌道は n² 個が同じエネルギー。',
  sym:[['ck',R`n,l,m`,'主量子数・方位量子数・磁気量子数'],['ce',R`\psi_{n,l,m}`,'水素原子の波動関数（軌道）'],['cf',R`R_{n,l},\ Y_{l,m}`,'動径部分・角度部分']],
@@ -1006,7 +1149,7 @@ $$\ce{\psi_{n,l,m}}(r,\theta,\phi)=\cf{R_{n,l}}(r)\,\cf{Y_{l,m}}(\theta,\phi)$$
 古典論のように電子の通り道は描けないので、電子を見出す確率密度を与える波動関数そのものを **軌道** と呼ぶ。名前は $n$ の数字に、$l=0,1,2,3$ を s, p, d, f として付け、$m$ は区別しない（例：$(2,1,-1)$ は 2p）。エネルギーは $n$ だけで決まるので、同じ $n$ の軌道は $n^2$ 個が縮重する（$n=2$：2s と 2p×3 の4個）。
 
 $|\psi|^2$ は確率そのものではなく確率密度で、微小体積 $r^2\sin\theta\,dr\,d\theta\,d\phi$ を掛けて初めて確率になる（[[sc-born]]）。`,
- deps:['sc-h-radial','sc-h-ham','sc-l3d','sc-born'],src:[['資料','6.3 配布資料 p.112–115（表6.2、表6.3、図6.1）']]},
+ deps:['sc-h-radial','sc-h-ham','sc-l3d','sc-born'],src:[['資料','6.3 配布資料 p.113–116（表6.2、表6.3、図6.1）']]},
 {id:'sc-h-s',s:'sc',c:10,k:'例',t:'s 軌道：球対称と動径方向の節',sh:'s 軌道',
  g:'s 軌道は角度によらない球対称。2s は1つ、3s は2つの球面の節をもち、n が大きいほど遠くまで広がる。',
  sym:[['cv',R`r`,'核からの距離'],['ck',R`a_0`,'ボーア半径'],['ce',R`\psi_{1s},\psi_{2s},\psi_{3s}`,'s 軌道の波動関数']],
@@ -1015,7 +1158,7 @@ $|\psi|^2$ は確率そのものではなく確率密度で、微小体積 $r^2\
 $$\ce{\psi_{1s}}=\frac{1}{\sqrt\pi}\left(\frac{1}{a_0}\right)^{3/2}e^{-r/a_0},\qquad \ce{\psi_{2s}}=\frac{1}{\sqrt{32\pi}}\left(\frac{1}{a_0}\right)^{3/2}\left(2-\frac{\cv r}{\ck{a_0}}\right)e^{-r/2a_0}$$
 
 どれも原点で最大になり外へ指数関数的に減るが、2s は $r=2a_0$ で、3s は $r/a_0=(9\pm\sqrt{27})/2$ で0になり、前後で符号が変わる（**節**）。$n$ が大きいほど減衰がゆるく、空間的に大きく広がる。`,
- deps:['sc-h-qn'],src:[['資料','6.4.1 配布資料 p.116–118（図6.2–6.5）']]},
+ deps:['sc-h-qn'],src:[['資料','6.4.1 配布資料 p.117–119（図6.2–6.5）']]},
 {id:'sc-h-p',s:'sc',c:10,k:'例',t:'p 軌道：実関数にする線形結合',sh:'p 軌道',
  g:'m = 0 の 2p は z 方向の亜鈴型（2pz）。m = ±1 は複素数を含むが、足し引きすると x, y 方向の同じ形（2px, 2py）になる。',
  sym:[['cv',R`x,y,z`,'デカルト座標'],['ce',R`\psi_{2p_x},\psi_{2p_y},\psi_{2p_z}`,'実数の p 軌道'],['ck',R`a,b`,'線形結合の係数']],
@@ -1030,7 +1173,7 @@ $xy$ 面が節面の亜鈴型で、$z>0$ と $z<0$ で符号が逆。$m=\pm1$ �
 $$\ce{\psi_{2p_x}}=-\tfrac{1}{\sqrt2}(\psi_{m=+1}-\psi_{m=-1})\propto \cv x\,e^{-r/2a_0},\qquad \ce{\psi_{2p_y}}=\tfrac{i}{\sqrt2}(\psi_{m=+1}+\psi_{m=-1})\propto \cv y\,e^{-r/2a_0}$$
 
 とすると虚数が消え、2pz と同じ形で向きだけ $x,y$ に変わった軌道になる。3p も同じ形だが、動径部分 $(6-r/a_0)$ のため $r=6a_0$ にも球面の節が加わり、2p より大きく広がる。`,
- deps:['sc-h-qn','sc-eigen'],src:[['資料','6.4.2–6.4.3 配布資料 p.118–124（図6.6–6.13）']]},
+ deps:['sc-h-qn','sc-eigen'],src:[['資料','6.4.2–6.4.3 配布資料 p.119–125（図6.6–6.13）']]},
 {id:'sc-h-d',s:'sc',c:10,k:'例',t:'3d 軌道の5つの形',sh:'3d 軌道',
  g:'3d は m = 0 の 3dz² と、線形結合で実数にした 3dzx, 3dyz, 3dxy, 3dx²−y² の5つ。',
  sym:[['cv',R`x,y,z`,'デカルト座標'],['ce',R`\psi_{3d}`,'3d 軌道']],
@@ -1041,7 +1184,7 @@ $$\ce{\psi_{2p_x}}=-\tfrac{1}{\sqrt2}(\psi_{m=+1}-\psi_{m=-1})\propto \cv x\,e^{
 - $m=\pm2$ の線形結合：$\psi\propto x^2-y^2$（**3dx²−y²**）、$xy$（**3dxy**）
 
 作り方は [[sc-h-p]] と同じで、$e^{\pm i\phi},e^{\pm2i\phi}$ の虚数部分を足し引きで消す。式に $y$ や $z$ が見えなくても指数部分の $r=\sqrt{x^2+y^2+z^2}$ が含むので、その方向にも減衰する。`,
- deps:['sc-h-p'],src:[['資料','6.4.4 配布資料 p.124–128（図6.14–6.18）']]},
+ deps:['sc-h-p'],src:[['資料','6.4.4 配布資料 p.125–129（図6.14–6.18）']]},
 {id:'sc-h-nodes',s:'sc',c:10,k:'定理',t:'水素原子軌道の節面の数',sh:'節面の数',
  g:'動径方向の節は n − l − 1 個、角度方向の節は l 個で、合計 n − 1 個。',
  sym:[['ck',R`n,l`,'主量子数・方位量子数']],
@@ -1052,7 +1195,7 @@ $$\ce{\psi_{2p_x}}=-\tfrac{1}{\sqrt2}(\psi_{m=+1}-\psi_{m=-1})\propto \cv x\,e^{
 - 合計：$n-1$ 個
 
 $n$ が大きいほど軌道は広がり、節も増える。1次元の箱 [[sc-box1d]] で $\psi_n$ が $n-1$ 個の節をもつのと同じ傾向。`,
- deps:['sc-h-s','sc-h-p','sc-h-d'],src:[['資料','6.5 配布資料 p.128（表6.4）']]},
+ deps:['sc-h-s','sc-h-p','sc-h-d'],src:[['資料','6.5 配布資料 p.129（表6.4）']]},
 {id:'sc-h-rdf',s:'sc',c:10,k:'定義',t:'動径分布関数',sh:'動径分布関数',
  g:'核から r〜r+dr の球殻に電子がいる確率は r²|R|² dr。1s では r = a0（ボーア半径）で最大になる。',
  sym:[['ce',R`P(r)`,'動径分布関数'],['cf',R`R_{n,l}`,'動径波動関数'],['ck',R`a_0`,'ボーア半径']],
@@ -1060,8 +1203,18 @@ $n$ が大きいほど軌道は広がり、節も増える。1次元の箱 [[sc-
 
 $$\ce{P(r)}\,dr=\int_0^{2\pi}\!\!\int_0^\pi|\psi|^2r^2\sin\theta\,dr\,d\theta\,d\phi=r^2|\cf{R_{n,l}}(r)|^2dr,\qquad \int_0^\infty P\,dr=1$$
 
-$r^2$ は球殻の面積 $4\pi r^2$ に対応する因子。1s では $P_{1s}=4r^2a_0^{-3}e^{-2r/a_0}$ で、$r=0$ では殻の体積が0なので0、外では指数減衰で0。$dP/dr=0$ から最大は $r=\ck{a_0}$ で、[[sc-bohr]] のボーア半径と一致する。角度依存のある 2pz でも同じ式 $P=r^2|R_{2,1}|^2$ になる。`,
- deps:['sc-h-qn','sc-born'],src:[['資料','6.6.1 配布資料 p.128–131（図6.19）']]},
+$r^2$ は球殻の面積 $4\pi r^2$ に対応する因子。1s では $P_{1s}=4r^2a_0^{-3}e^{-2r/a_0}$ で、$r=0$ では殻の体積が0なので0、外では指数減衰で0。$dP/dr=0$ から最大は $r=\ck{a_0}$ で、[[sc-bohr]] のボーア半径と一致する。角度依存のある 2pz でも同じ式 $P=r^2|R_{2,1}|^2$ になる。
+
+::fig h1s
+
+**図の読み方**：原点では $\psi_{1s}$ と $|\psi_{1s}|^2$ が最大（1点あたりの確率密度は核の位置で最も高い）なのに、$P_{1s}$ は0から始まる。$P$ は「半径 $r$ の薄い球殻全体」に電子がいる確率で、殻の体積 $4\pi r^2dr$ が $r\to0$ で0になるからである。$r$ が大きくなると $r^2$ は増え、$e^{-2r/a_0}$ は減る。この増加と減少がつり合う点が最大で
+
+$$\frac{dP_{1s}}{dr}=\frac{8r}{a_0^3}\left(1-\frac{r}{a_0}\right)e^{-2r/a_0}=0\ \Rightarrow\ r=a_0$$
+
+「最も電子を見いだしやすい距離」は、確率密度が最大の位置（原点）とは別物である。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.130–131（§6.6.1、式(6.38)(6.39)、図6.19、$dP_{1s}/dr$ の計算）。`,
+ deps:['sc-h-qn','sc-born'],src:[['資料','6.6.1 配布資料 p.129–132（図6.19）']]},
 {id:'sc-h-bohr',s:'sc',c:10,k:'例',t:'r の期待値とボーアモデルとの比較',sh:'⟨r⟩ とボーアモデル',
  g:'s 軌道の ⟨r⟩ は 1.5 n² a0 で、ボーアの周回半径 n² a0 のちょうど1.5倍。エネルギーは完全に一致する。',
  sym:[['ce',R`\langle r\rangle`,'核と電子の平均距離'],['ck',R`a_0,n`,'ボーア半径・主量子数']],
@@ -1072,7 +1225,7 @@ $$\ce{\langle r\rangle}_{1s}=\tfrac32a_0,\quad \langle r\rangle_{2s}=6a_0,\quad 
 s 軌道では $\langle r\rangle=1.5\,\ck n^2\ck{a_0}$ で、ボーアモデルの周回半径 $n^2a_0$ の1.5倍に正確に一致。$n=1$ では $P(r)$ の最大位置も $a_0$ に一致する。一方 $n\ge2$ では節があるので、ボーアモデルとは比べにくい。
 
 エネルギーは完全一致（[[sc-h-radial]]）するので、エネルギーと大きさの点ではボーアモデルは水素原子をよく説明する。ただし $\langle r\rangle$ は位置の決まらない電子の平均距離で、電子が半径 $\langle r\rangle$ を回っているわけではない。`,
- deps:['sc-h-rdf','sc-expect','sc-bohr'],src:[['資料','6.6.2–6.7 配布資料 p.131–132（表6.5）']]},
+ deps:['sc-h-rdf','sc-expect','sc-bohr'],src:[['資料','6.6.2–6.7 配布資料 p.132–133（表6.5）']]},
 {id:'sc-hlike',s:'sc',c:11,k:'定理',t:'水素類似原子：核電荷 Z の効果',sh:'水素類似原子',
  g:'電子1個の He⁺ や Li²⁺ は、水素の式で e² を Ze² に置き換えれば解ける。エネルギーは Z² 倍深く、軌道の大きさは 1/Z 倍に縮む。',
  sym:[['ck',R`Z,a_0,n`,'原子番号・ボーア半径・主量子数'],['ce',R`E_n,\ r_n`,'エネルギー・周回半径'],['cv',R`r`,'核からの距離']],
@@ -1087,7 +1240,7 @@ $$\ce{r_n}=\frac{n^2a_0}{\ck Z},\qquad \ce{E_n}=-\frac{\hbar^2}{2m_e}\frac{\ck Z
 $$\psi_{1s}=\frac{1}{\sqrt\pi}\left(\frac{\ck Z}{a_0}\right)^{3/2}e^{-Z\cv r/a_0}$$
 
 $Z$ が大きいほど電子は核に強く引きつけられ、核の近くに集まる。`,
- deps:['sc-h-radial','sc-bohr'],src:[['資料','7.1 配布資料 p.133–136（図7.1–7.3）']]},
+ deps:['sc-h-radial','sc-bohr'],src:[['資料','7.1 配布資料 p.134–137（図7.1–7.3）']]},
 {id:'sc-many-ham',s:'sc',c:11,k:'概念',t:'多電子原子は厳密には解けない',sh:'多電子のハミルトニアン',
  g:'He 原子のハミルトニアンには電子どうしの反発 e²/r₁₂ が入るため、電子ごとに変数分離できず、解析的には解けない。',
  sym:[['cv',R`r_1,r_2,r_{12}`,'電子1・電子2の位置と電子間距離'],['cf',R`\hat H`,'ハミルトニアン'],['ck',R`Z`,'核電荷']],
@@ -1096,7 +1249,7 @@ $Z$ が大きいほど電子は核に強く引きつけられ、核の近くに�
 $$\cf{\hat H}=-\frac{\hbar^2}{2m}\nabla_1^2-\frac{\hbar^2}{2m}\nabla_2^2-\frac{\ck Ze^2}{4\pi\epsilon_0\cv{r_1}}-\frac{Ze^2}{4\pi\epsilon_0\cv{r_2}}+\frac{e^2}{4\pi\epsilon_0\cv{r_{12}}}$$
 
 各項は電子1・2の運動エネルギー、核と各電子の引力、電子どうしの反発（正の値）。最後の項がなければ $\psi=f(\mathbf r_1)g(\mathbf r_2)$ と分離でき、それぞれ水素類似原子 [[sc-hlike]] の方程式になる（[[sc-separable]]）。しかし $r_{12}$ は両方の電子の座標を含むので分離できず、**多電子原子は解析的に解けない**。`,
- deps:['sc-hlike','sc-separable'],src:[['資料','7.2 配布資料 p.137–138（図7.4）']]},
+ deps:['sc-hlike','sc-separable'],src:[['資料','7.2 配布資料 p.138–139（図7.4）']]},
 {id:'sc-zeff',s:'sc',c:11,k:'定義',t:'有効核電荷と独立粒子近似',sh:'有効核電荷',
  g:'内側の電子が核電荷を打ち消す（遮蔽）ので、各電子は Z より小さい有効核電荷 Z_eff を感じる。電子1個ずつを水素類似原子として扱うのが独立粒子近似。',
  sym:[['ce',R`Z^{\mathrm{eff}}_i`,'i 番目の電子が感じる有効核電荷'],['cf',R`\hat h_i`,'1電子のハミルトニアン'],['cv',R`r_i`,'i 番目の電子の位置']],
@@ -1107,7 +1260,7 @@ $$\cf{\hat H}=-\frac{\hbar^2}{2m}\nabla_1^2-\frac{\hbar^2}{2m}\nabla_2^2-\frac{\
 $$\cf{\hat h_i}=-\frac{\hbar^2}{2m}\nabla_i^2-\frac{\ce{Z^{\mathrm{eff}}_i}e^2}{4\pi\epsilon_0\cv{r_i}}$$
 
 で、水素類似原子と同じ形。各電子の状態は $(n,l,m)$ でラベルでき、1s や 2p のような軌道名が使える。この近似を **独立粒子近似** という。`,
- deps:['sc-many-ham','sc-hlike'],src:[['資料','7.3 配布資料 p.138–139（図7.5）']]},
+ deps:['sc-many-ham','sc-hlike'],src:[['資料','7.3 配布資料 p.139–140（図7.5）']]},
 {id:'sc-orb-energy',s:'sc',c:11,k:'定理',t:'多電子原子では l の縮重が解ける',sh:'軌道エネルギーの順序',
  g:'同じ n でも、核の近くまで入り込む軌道ほど遮蔽されにくい。だから E(s) < E(p) < E(d) < E(f) となり、n が大きいと 4s が 3d より下になることもある。',
  sym:[['ce',R`E_{i,n}`,'i 番目の電子のエネルギー'],['ck',R`Z^{\mathrm{eff}}_i,\ n`,'有効核電荷・主量子数']],
@@ -1122,7 +1275,7 @@ $Z^{\mathrm{eff}}$ は軌道ごとに違う。$Z=2$ の動径分布関数 [[sc-h
 $$E(\text{s})<E(\text{p})<E(\text{d})<E(\text{f})\quad(\text{同じ }n)$$
 
 $n$ が大きいと準位間隔（$\propto1/n^2$）が狭まるので、$n$ の順が入れ替わることもある（原子番号10〜20付近では 4s が 3d より低い）。低い順にたどる経験則が **マーデルング則**：1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p, … （例外もある）。`,
- deps:['sc-zeff','sc-h-rdf'],src:[['資料','7.4、7.6.1 配布資料 p.139–143（図7.6、図7.9）']]},
+ deps:['sc-zeff','sc-h-rdf'],src:[['資料','7.4、7.6.1 配布資料 p.140–144（図7.6、図7.9）']]},
 {id:'sc-spin',s:'sc',c:11,k:'実験',t:'電子スピン',sh:'電子スピン',
  g:'銀原子のビームが不均一磁場で2本に分かれた。軌道の m は必ず奇数個なので説明できず、電子自身がもつ半整数の角運動量（スピン s = 1/2）が導入された。',
  sym:[['ck',R`s,\ m_s`,'スピン量子数・スピン磁気量子数'],['ce',R`\mathbf S`,'スピン角運動量'],['cv',R`l,m`,'軌道の量子数']],
@@ -1133,7 +1286,7 @@ $n$ が大きいと準位間隔（$\propto1/n^2$）が狭まるので、$n$ の�
 $$|\ce{\mathbf S}|=\hbar\sqrt{\ck s(\ck s+1)},\qquad \ck s=\tfrac12,\qquad \ck{m_s}=+\tfrac12\ (\alpha,\ \text{上向き}),\ -\tfrac12\ (\beta,\ \text{下向き})$$
 
 ただし $\frac{\sqrt3}{2}\hbar$ の角運動量を自転で出すには表面が光速の約10倍で動く必要があり、古典的な自転とは考えられない。スピンは相対論的な量子論から自然に出てくる。量子論の講義の [[ex-sg]] と同じ実験で、2状態系としての扱いは [[def-pauli]] が詳しい。`,
- deps:['sc-l3d'],same:['ex-sg'],src:[['資料','7.5 配布資料 p.140–142（図7.7–7.8）']]},
+ deps:['sc-l3d'],same:['ex-sg'],src:[['資料','7.5 配布資料 p.141–143（図7.7–7.8）']]},
 {id:'sc-pauli-hund',s:'sc',c:11,k:'公理',t:'パウリの排他律とフントの規則',sh:'パウリの排他律・フントの規則',
  g:'同じ状態 (n, l, m, m_s) に電子は2つ入れない。だから1つの軌道には逆向きスピンで2個まで。縮重した軌道には、別々の軌道にスピンをそろえて入る。',
  sym:[['ck',R`n,l,m,m_s`,'電子の状態を決める4つの量子数']],
@@ -1147,7 +1300,7 @@ $$|\ce{\mathbf S}|=\hbar\sqrt{\ck s(\ck s+1)},\qquad \ck s=\tfrac12,\qquad \ck{m
 - スピンの向きはできるだけそろえる
 
 例：2p に3電子なら、3つの軌道に1個ずつ、すべて上向き。`,
- deps:['sc-spin','sc-h-qn'],src:[['資料','7.6.2–7.6.3 配布資料 p.144–145（図7.10–7.11）']]},
+ deps:['sc-spin','sc-h-qn'],src:[['資料','7.6.2–7.6.3 配布資料 p.145–146（図7.10–7.11）']]},
 {id:'sc-config',s:'sc',c:11,k:'定理',t:'最も安定な電子配置と電子殻',sh:'電子配置',
  g:'低い軌道から、パウリとフントに従って詰める。殻 n に入る電子は最大 2n² 個で、高校の K, L, M 殻（2, 8, 18）の理由になる。',
  sym:[['ck',R`n,l`,'主量子数・方位量子数'],['ce',R`N(n)`,'殻 n の最大収容電子数']],
@@ -1162,7 +1315,7 @@ B からは 2p に入り、Ne で 2p が埋まり、Na の11個目は 3s へ。
 $$\ce{N(n)}=\sum_{l=0}^{n-1}2(2l+1)=2\ck n^2\qquad(\text{K}:2,\ \text{L}:8,\ \text{M}:18,\ \text{N}:32)$$
 
 縮重した $2l+1$ 個の軌道がすべて埋まった状態を **閉殻** と呼ぶ（殻全体が埋まる場合だけではない）。`,
- deps:['sc-orb-energy','sc-pauli-hund'],src:[['資料','7.6.4–7.6.6 配布資料 p.144–147（図7.12–7.14、表7.1）']]},
+ deps:['sc-orb-energy','sc-pauli-hund'],src:[['資料','7.6.4–7.6.6 配布資料 p.145–148（図7.12–7.14、表7.1）']]},
 {id:'sc-periodic',s:'sc',c:11,k:'例',t:'周期表：遷移元素、イオン化エネルギー、原子半径',sh:'周期表の傾向',
  g:'d・f 軌道が埋まりきっていないのが遷移元素。イオン化エネルギーは周期内で右へ大きくなり、次の周期の1族で急に下がる。原子半径はその逆。',
  sym:[['ck',R`Z^{\mathrm{eff}},\ n`,'有効核電荷・主量子数']],
@@ -1178,7 +1331,7 @@ $$(1s)\Rightarrow(2s)\Rightarrow(2p)\Rightarrow(3s)\Rightarrow(3p)\qquad\Rightar
 - 18族で最大、次の1族で急に小さい：$\ck n$ が1つ増えて核から遠くなり、内側の希ガス配置の電子にしっかり遮蔽される。
 
 **原子半径**（共有結合半径）はこのグラフを上下反転した形になる。強く引きつけられた電子ほど、核の近くを動くから。`,
- deps:['sc-config','sc-zeff'],src:[['資料','7.6.7–7.6.8 配布資料 p.148–149（表7.2、図7.15–7.16）']]},
+ deps:['sc-config','sc-zeff'],src:[['資料','7.6.7–7.6.8 配布資料 p.149–150（表7.2、図7.15–7.16）']]},
 {id:'sc-h2p-ham',s:'sc',c:12,k:'定義',t:'水素分子イオンとボルン–オッペンハイマー近似',sh:'水素分子イオン',
  g:'電子1個・核2個の H₂⁺ が最も単純な分子。核は重いので止まっているとみなし（ボルン–オッペンハイマー近似）、核間距離 R を定数として電子だけの方程式を考える。',
  sym:[['cv',R`r_A,r_B`,'核 A・B から電子までの距離'],['ck',R`R`,'核間距離（定数とみなす）'],['cf',R`\hat H`,'ハミルトニアン']],
@@ -1187,7 +1340,7 @@ $$(1s)\Rightarrow(2s)\Rightarrow(2p)\Rightarrow(3s)\Rightarrow(3p)\qquad\Rightar
 $$\cf{\hat H}=-\frac{\hbar^2}{2m}\nabla^2-\frac{e^2}{4\pi\epsilon_0\cv{r_A}}-\frac{e^2}{4\pi\epsilon_0\cv{r_B}}+\frac{e^2}{4\pi\epsilon_0\ck R}$$
 
 各項は電子の運動エネルギー、核 A・核 B と電子の引力、核どうしの反発（正）。核は電子よりずっと重いので動かないと近似すると（**ボルン–オッペンハイマー近似**、電子と核の運動の分離）、$R$ は定数になり厳密に解ける。ただしこの解き方は電子1個の分子にしか使えないので、以降はさまざまな分子に使える近似法（[[sc-lcao]]、[[sc-variation]]）を学ぶ。2個以上の電子がある分子は、原子と同じく電子間反発のため解析的に解けない（[[sc-many-ham]]）。`,
- deps:['sc-h-ham','sc-many-ham'],src:[['資料','8.1 配布資料 p.150–151（図8.1）']]},
+ deps:['sc-h-ham','sc-many-ham'],src:[['資料','8.1 配布資料 p.151–152（図8.1）']]},
 {id:'sc-lcao',s:'sc',c:12,k:'定義',t:'分子軌道の LCAO 近似',sh:'LCAO 近似',
  g:'分子軌道を、各原子の原子軌道の線形結合 ψ = c_A φ_A + c_B φ_B で近似する。',
  sym:[['ce',R`\psi`,'分子軌道'],['cf',R`\phi_A,\phi_B`,'原子 A・B の原子軌道'],['ck',R`c_A,c_B`,'係数']],
@@ -1198,7 +1351,7 @@ $$\cf{\hat H}=-\frac{\hbar^2}{2m}\nabla^2-\frac{e^2}{4\pi\epsilon_0\cv{r_A}}-\fr
 $$\ce{\psi}=\ck{c_A}\cf{\phi_A}+\ck{c_B}\cf{\phi_B}$$
 
 と近似できる。これを **LCAO（Linear Combination of Atomic Orbitals）近似** という。係数の決め方は [[sc-variation]]。`,
- deps:['sc-h2p-ham','sc-h-qn'],src:[['資料','8.2 配布資料 p.151']]},
+ deps:['sc-h2p-ham','sc-h-qn'],src:[['資料','8.2 配布資料 p.152']]},
 {id:'sc-variation',s:'sc',c:12,k:'定理',t:'変分原理',sh:'変分原理',
  g:'どんな試行関数でハミルトニアンの期待値を計算しても、真の基底状態エネルギー E₀ より下にはならない。だから期待値が最小になるように関数を選べばよい。',
  sym:[['cv',R`\chi`,'試行関数'],['ck',R`E_0\le E_1\le\cdots`,'エネルギー固有値'],['cf',R`\phi_n`,'固有関数'],['ce',R`E[\chi]`,'試行関数のエネルギー']],
@@ -1212,7 +1365,7 @@ $$\ce{E[\chi]}=\int\chi^*\hat H\chi\,d\tau=\sum_n|a_n|^2\ck{E_n}\ \ge\ \ck{E_0}$
 
 規格化されていない試行関数では $E=\int\chi^*\hat H\chi\,d\tau\big/\int\chi^*\chi\,d\tau$ を最小にする。得られるのは試行関数の範囲内での最適解で、厳密解とは限らない。固有関数で展開できることは、量子論の講義の [[thm-completeness]] にあたる。`,
  proof:[R`$\chi=\sum a_n\phi_n$ に $\hat H$ を作用させると $\sum a_nE_n\phi_n$。`,R`左から $\chi^*$ を掛けて積分し、規格直交性で交差項を消すと $\sum|a_n|^2E_n$。`,R`$E_n\ge E_0$ と $\sum|a_n|^2=1$ から $\sum|a_n|^2E_n\ge E_0$。`],
- deps:['sc-eigen','sc-expect','thm-completeness'],src:[['資料','8.3 配布資料 p.151–153']]},
+ deps:['sc-eigen','sc-expect','thm-completeness'],src:[['資料','8.3 配布資料 p.152–154']]},
 {id:'sc-secular',s:'sc',c:12,k:'定理',t:'永年方程式と H₂⁺ のエネルギー',sh:'永年方程式',
  g:'LCAO のエネルギーを係数で微分して0とおくと連立方程式になり、自明でない解がある条件（行列式 = 0）から E = (α+β)/(1+S) と (α−β)/(1−S) が出る。',
  sym:[['ck',R`\alpha,\beta,S`,'クーロン積分・共鳴積分・重なり積分'],['ck',R`c_A,c_B`,'係数'],['ce',R`E_1,E_2`,'2つのエネルギー']],
@@ -1230,7 +1383,7 @@ $$\begin{vmatrix}E-\alpha & ES-\beta\\ ES-\beta & E-\alpha\end{vmatrix}=0\quad\L
 
 量子論の講義の言葉でいえば、$\phi_A$ と $\phi_B$ が張る2次元の部分空間の中でハミルトニアンの固有値を求めていることにあたる（ただし $\phi_A,\phi_B$ は直交していないので $S$ が入る）。各積分の中身は [[sc-integrals]]。`,
  proof:[R`分子 $\int\psi^*\hat H\psi$ と分母 $\int\psi^*\psi$ を展開し、$\alpha,\beta,S$ で書く。`,R`$(c_A^*c_A+c_B^*c_B)E+(c_A^*c_B+c_B^*c_A)ES=(\dots)\alpha+(\dots)\beta$ を $c_A^*$ で微分し、$\partial E/\partial c_A^*=0$ を使う。`,R`$c_A(E-\alpha)+c_B(ES-\beta)=0$、同様に $c_B$ についても。`,R`行列式 $(1-S^2)E^2-2(\alpha-\beta S)E+(\alpha^2-\beta^2)=0$ を解く。`],
- deps:['sc-lcao','sc-variation'],src:[['資料','8.4.1 配布資料 p.154–156']]},
+ deps:['sc-lcao','sc-variation'],src:[['資料','8.4.1 配布資料 p.155–157']]},
 {id:'sc-integrals',s:'sc',c:12,k:'定義',t:'重なり積分・クーロン積分・共鳴積分',sh:'S, α, β の意味',
  g:'S は2つの 1s 軌道の重なり具合、α は片方の原子にいる電子のエネルギー（＋核間反発）、β は重なり部分の電子がもたらすエネルギー。β ≈ αS と見積もれる。',
  sym:[['ck',R`S,\alpha,\beta`,'重なり・クーロン・共鳴積分'],['ck',R`E_{1s},R`,'水素 1s のエネルギー・核間距離'],['cf',R`\phi_A,\phi_B`,'水素の 1s 軌道']],
@@ -1250,7 +1403,7 @@ $$\ck\beta=\int\phi_B^*\hat H\phi_A\,d\tau=E_{1s}S-\frac{1}{4\pi\epsilon_0}\int\
 第2項は「2つの軌道の重なり部分にいる電子と核 B の引力」。$\beta$ は $R\approx0.1$ nm で極小をとり、その後0に近づく。
 
 第2項の $r_B$ を定数とみなす粗い近似では $\beta\approx\alpha S$。$S$ が1に近い領域ではよく合う。`,
- deps:['sc-secular','sc-h-s'],src:[['資料','8.4.2–8.4.5 配布資料 p.156–161（図8.2–8.6）']]},
+ deps:['sc-secular','sc-h-s'],src:[['資料','8.4.2–8.4.5 配布資料 p.157–162（図8.2–8.6）']]},
 {id:'sc-bonding',s:'sc',c:12,k:'定理',t:'結合性軌道と反結合性軌道',sh:'結合性・反結合性軌道',
  g:'φA + φB（同位相）はエネルギー E₁ が R = 0.132 nm で極小になり結合をつくる。φA − φB（逆位相）は核の間に節があり、近づくほど不安定で結合しない。',
  sym:[['ce',R`\psi_1,\psi_2`,'結合性・反結合性軌道'],['ck',R`S,\alpha,\beta`,'重なり・クーロン・共鳴積分'],['cf',R`\phi_A,\phi_B`,'原子軌道']],
@@ -1260,9 +1413,15 @@ $$\ce{\psi_1}=\frac{\cf{\phi_A}+\cf{\phi_B}}{\sqrt{2(1+\ck S)}}\quad\Big(E_1=\fr
 
 $R\to\infty$ では両方とも水素原子の $E_{1s}$。近づけると $E_2$ は単調に上がり、離れ離れが最も安定なので結合しない。$E_1$ は下がり、$R=0.132$ nm で最小。近づきすぎると核間反発で急に上がる。**近づくとエネルギーが下がること** が分子をつくる原動力。
 
+::fig h2p
+
+**図の読み方**：右端（$R$ が大きい）では $E_1,E_2$ とも水素原子の $E_{1s}=-13.6$ eV に収束する（解離極限：水素原子＋陽子）。$E_2$ は $R$ を縮めると単調に上がるだけで極小がない（結合しない）。$E_1$ は $R=0.132$ nm で極小（約 $-15.4$ eV、解離極限より約 1.8 eV 低い）をもち、これが H₂⁺ の平衡核間距離。極小より短距離側で $E_1$ が急上昇するのは核どうしのクーロン反発 $e^2/4\pi\varepsilon_0R$ が効くため。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.162–163（§8.4.6、図8.7、脚注12–13）。極小の深さ（約 −15.4 eV）は図から読める値と、本サイトの再計算値。
+
 $\psi_1$（**結合性軌道**）では2つの軌道が同位相で強め合い、核の間にも電子がいて核間反発を和らげる。$\psi_2$（**反結合性軌道**）は逆位相で核の間に節があり、そこに電子がいない。核間領域の電子は結合の形成に **貢献している**（電子–核の引力なども効くので、これだけが原因とは言い切れない）。`,
  proof:[R`$E_1$ を代入した式から $(\beta-\alpha S)c_A+(\alpha S-\beta)c_B=0$、よって $c_A=c_B=c$。`,R`規格化 $|c|^2(2+2S)=1$ から $c=1/\sqrt{2(1+S)}$。`,R`$E_2$ についても同様に $c_B=-c_A$、$c=1/\sqrt{2(1-S)}$。`],
- deps:['sc-secular','sc-integrals'],src:[['資料','8.4.6–8.5 配布資料 p.161–165（図8.7–8.8、表8.1）']]},
+ deps:['sc-secular','sc-integrals'],src:[['資料','8.4.6–8.5 配布資料 p.162–166（図8.7–8.8、表8.1）']]},
 {id:'sc-mo-diagram',s:'sc',c:12,k:'概念',t:'エネルギーダイアグラム',sh:'エネルギーダイアグラム',
  g:'左右に原子軌道、中央に分子軌道を横線で描く。反結合性軌道が上がる量 |Δ*| は、結合性軌道が下がる量 |Δ| より大きい。',
  sym:[['ce',R`\Delta,\ \Delta^*`,'結合性の安定化・反結合性の不安定化'],['ck',R`\delta,S`,'β − αS のずれ・重なり積分'],['ck',R`E_{1s}`,'水素 1s のエネルギー']],
@@ -1277,7 +1436,7 @@ $$E_1=\alpha+\frac{\delta}{1+S},\qquad E_2=\alpha-\frac{\delta}{1-S}$$
 $$E_1\approx E_{1s}+\ce\Delta,\quad E_2\approx E_{1s}-\ce{\Delta^*},\qquad \Delta=\frac{\delta}{1+S},\ \Delta^*=\frac{\delta}{1-S}$$
 
 $0\le S\le1$ より $|\Delta|\le|\Delta^*|$：**反結合性軌道の不安定化のほうが、結合性軌道の安定化より大きい**。H₂⁺ では電子が $\psi_1$ に入るので、水素原子＋陽子に分かれるより分子のほうが安定。`,
- deps:['sc-bonding'],src:[['資料','8.6 配布資料 p.164–167（図8.9–8.10）']]},
+ deps:['sc-bonding'],src:[['資料','8.6 配布資料 p.165–168（図8.9–8.10）']]},
 {id:'sc-h2',s:'sc',c:13,k:'定理',t:'水素分子と He₂：独立粒子近似での分子軌道',sh:'H₂ と He₂',
  g:'電子どうしの反発を有効核電荷に押し込めると、H₂ も H₂⁺ と同じダイアグラムで考えられる。H₂ は結合性軌道に2個で 2Δ 安定、He₂ は反結合性にも2個入って安定化しない。',
  sym:[['cf',R`\hat h(\mathbf r_i)`,'1電子ハミルトニアン'],['ce',R`\Psi,\ E`,'分子全体の波動関数・エネルギー'],['ck',R`e_i,\ \Delta,\Delta^*`,'1電子エネルギー・安定化・不安定化']],
@@ -1291,7 +1450,7 @@ $\hat h\psi_i=e_i\psi_i$ なら $\ce\Psi=\psi_1\psi_2$、$\ce E=e_1+e_2$（[[sc-
 
 - **H₂**：結合性軌道に2個 → 原子に分かれているより $2\Delta$ 安定。
 - **He₂**：結合性に2個、反結合性に2個 → $-2\Delta+2\Delta^*>0$ で、ばらばらのほうが安定。He₂ はできない。`,
- deps:['sc-mo-diagram','sc-zeff','sc-pauli-hund'],src:[['資料','9.1–9.2 配布資料 p.168–171（図9.1–9.2）']]},
+ deps:['sc-mo-diagram','sc-zeff','sc-pauli-hund'],src:[['資料','9.1–9.2 配布資料 p.169–172（図9.1–9.2）']]},
 {id:'sc-mo-energy-gap',s:'sc',c:13,k:'定理',t:'エネルギーの近い原子軌道どうしが分子軌道をつくる',sh:'エネルギー差と安定化',
  g:'エネルギーが違う原子軌道から分子軌道をつくると、安定化は Δ ≈ δ²/|H_AA − H_BB| と、エネルギー差に反比例して小さくなる。だから Li₂ では 1s–1s、2s–2s が組む。',
  sym:[['ck',R`H_{AA},H_{BB}`,'2つの原子軌道のクーロン積分（≈軌道エネルギー）'],['ck',R`\beta,S,\delta`,'共鳴積分・重なり積分・β − HS のずれ'],['ce',R`\Delta,\Delta^*`,'安定化・不安定化']],
@@ -1305,7 +1464,7 @@ $$E_1\approx H_{AA}-\ce\Delta,\quad E_2\approx H_{BB}+\ce{\Delta^*},\qquad \Delt
 
 安定化は **原子軌道のエネルギー差に反比例** する。1s–1s の安定化 $\delta/(1+S)$ と比べると、1s–2s ではその数分の1〜1/10しかない。そこで Li₂ では、同じエネルギーの 1s どうし・2s どうしが分子軌道をつくる。`,
  proof:[R`永年方程式を展開し $E^2(1-S^2)-(H_{AA}+H_{BB}-2\beta S)E+(H_{AA}H_{BB}-\beta^2)=0$ を解く。`,R`根号の中を $(H_{AA}-H_{BB})^2+4(\beta-H_{AA}S)(\beta-H_{BB}S)$ と変形する。`,R`第2項の比が小さいので $\sqrt{1+x}\approx1+x/2$ と近似する。`],
- deps:['sc-h2','sc-secular','sc-hlike'],src:[['資料','9.3 配布資料 p.171–175（図9.3–9.5）']]},
+ deps:['sc-h2','sc-secular','sc-hlike'],src:[['資料','9.3 配布資料 p.172–176（図9.3–9.5）']]},
 {id:'sc-2p-combos',s:'sc',c:13,k:'定理',t:'2p 軌道どうしの組み合わせと重なり積分',sh:'2p 軌道の組み合わせ',
  g:'安定化は重なり積分 S が大きいほど大きい。2pz–2px のように正負が打ち消し合って S = 0 になる組は分子軌道をつくらず、2pz–2pz、2px–2px、2py–2py だけが組む。',
  sym:[['ck',R`S,\alpha,c`,'重なり積分・クーロン積分・定数（0 < c < 1）'],['ce',R`\Delta`,'安定化の大きさ']],
@@ -1320,7 +1479,7 @@ $(c-1)\alpha>0$ なので、$S$ が大きい正ほど安定化が大きく、$S<
 - **2px–2px**、**2py–2py**：同位相で結合性、逆位相で反結合性。2つの組は向きが違うだけなので縮重する。
 
 したがって分子軌道をつくるのは $2p_z$–$2p_z$、$2p_x$–$2p_x$、$2p_y$–$2p_y$ だけ。`,
- deps:['sc-mo-energy-gap','sc-integrals','sc-h-p'],src:[['資料','9.4 配布資料 p.175–178（図9.6–9.8）']]},
+ deps:['sc-mo-energy-gap','sc-integrals','sc-h-p'],src:[['資料','9.4 配布資料 p.176–179（図9.6–9.8）']]},
 {id:'sc-sigma-pi',s:'sc',c:13,k:'定義',t:'σ 軌道・π 軌道と g/u の命名',sh:'σ・π と g・u',
  g:'分子軸まわりに回転対称なら σ、軸を含む面で符号が反転するなら π。中心で反転して符号が変わらなければ g、変われば u。',
  sym:[['ce',R`\sigma,\pi`,'軸まわりの対称性による分類'],['ce',R`g,u`,'中心についての反転対称性']],
@@ -1331,7 +1490,7 @@ $(c-1)\alpha>0$ なので、$S$ が大きい正ほど安定化が大きく、$S<
 **g / u**：2つの核のちょうど中間を原点とし、$(x,y,z)\to(-x,-y,-z)$ で符号が変わらなければ **g**（gerade、偶）、変われば **u**（ungerade、奇）。
 
 名前はこの2つを組み合わせ、同じ記号の中でエネルギーの低い順に番号を付ける：1s–1s、2s–2s、2pz–2pz の結合性軌道はどれも σg なので $1\sigma_g,2\sigma_g,3\sigma_g$。2px の結合性軌道は $1\pi_u$。原子軌道を付けて $1s\sigma_g$、$2p\pi_u$ と書くこともある。`,
- deps:['sc-2p-combos'],src:[['資料','9.5 配布資料 p.178–179']]},
+ deps:['sc-2p-combos'],src:[['資料','9.5 配布資料 p.179–180']]},
 {id:'sc-mo-rules',s:'sc',c:13,k:'概念',t:'分子軌道ダイアグラムを描くルール',sh:'ダイアグラムのルール',
  g:'2つの原子が1つずつ軌道を出して結合性・反結合性の2つをつくる。エネルギーが近く、重なりが大きく、対称性が同じものどうしが組む。同じ対称性の分子軌道どうしは反発する。',
  sym:[['ce',R`\sigma,\pi`,'分子軌道の種類']],
@@ -1342,7 +1501,7 @@ $(c-1)\alpha>0$ なので、$S$ が大きい正ほど安定化が大きく、$S<
 - **同じ対称性の分子軌道どうしは相互作用して反発しあう。** エネルギーが近いほど反発が大きく、2つなら押し合う量は等しく、3つ以上ならずれの合計は0。
 
 重なりの大きさで比べると、2pz–2pz の σ は 2px–2px の π より重なりが大きいので、安定化も大きい。ただし 1s–1s と 2s–2s の比較は、2s に節があり $\phi_A^*\phi_B$ の符号が場所で変わるので、見た目の重なりだけでは決められない（決めるのは重なり積分 $S$）。`,
- deps:['sc-mo-energy-gap','sc-2p-combos','sc-sigma-pi'],src:[['資料','9.6 配布資料 p.179–180']]},
+ deps:['sc-mo-energy-gap','sc-2p-combos','sc-sigma-pi'],src:[['資料','9.6 配布資料 p.180–181']]},
 {id:'sc-homo-diagram',s:'sc',c:13,k:'定理',t:'第2周期の等核2原子分子のエネルギーダイアグラム',sh:'等核2原子分子の準位',
  g:'O₂, F₂ では 3σg が 1πu より下。B₂, C₂, N₂ では 2s と 2p が近く、2σg と 3σg の反発で 3σg が押し上げられ、1πu と順序が入れ替わる。',
  sym:[['ce',R`1\sigma_g,\dots,1\pi_u,1\pi_g`,'分子軌道'],['ck',R`E`,'軌道エネルギー']],
@@ -1354,8 +1513,16 @@ $\pi_u$ と $\pi_g$ はそれぞれ2重に縮重している。
 
 最後のルール（同じ対称性の分子軌道どうしの反発）を入れると、$1\sigma_g\leftrightarrow2\sigma_g\leftrightarrow3\sigma_g$ と $1\sigma_u\leftrightarrow2\sigma_u\leftrightarrow3\sigma_u$ が押し合う。B, C, N では 2s と 2p のエネルギー差が小さいので、$2\sigma_g$ と $3\sigma_g$ が近く反発が大きい。その結果 $3\sigma_g$ が押し上げられ
 
-$$\cdots<E_{2\sigma_u}<E_{1\pi_u}<E_{3\sigma_g}<E_{1\pi_g}<\cdots\qquad(\text{B}_2,\ \text{C}_2,\ \text{N}_2)$$`,
- deps:['sc-mo-rules','sc-orb-energy'],src:[['資料','9.7 配布資料 p.180–181（図9.9）']]},
+$$\cdots<E_{2\sigma_u}<E_{1\pi_u}<E_{3\sigma_g}<E_{1\pi_g}<\cdots\qquad(\text{B}_2,\ \text{C}_2,\ \text{N}_2)$$
+
+::fig mo-o2
+
+::fig mo-n2
+
+**図の読み方**：左右の端が原子軌道、中央が分子軌道、点線はどの原子軌道からどの分子軌道ができたかを表す。同じ種類の原子軌道2つ（1s と 1s、2s と 2s）から、下がる結合性（g の σ、u の π）と上がる反結合性（u の σ、g の π）が1つずつできる。2p の3本からは σ が2つと、2重に縮重した π（短い線2本）が2組できる。電子は下から、パウリの排他律とフントの規則に従って入れる（[[sc-bond-order]] の表9.1）。O₂ では最後の2個が縮重した $1\pi_g$ に1個ずつ同じ向きで入るので不対電子が2つ残る。N₂ では $3\sigma_g$ が $1\pi_u$ より上にあるので、最後の2個は $3\sigma_g$ に入る。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.181–182（§9.7–9.8、図9.9）、PDF p.183（表9.1）。電子の矢印は表9.1をもとに本サイトで追加。`,
+ deps:['sc-mo-rules','sc-orb-energy'],src:[['資料','9.7 配布資料 p.181–182（図9.9）']]},
 {id:'sc-bond-order',s:'sc',c:13,k:'定義',t:'電子配置と結合次数',sh:'結合次数',
  g:'結合次数 =（結合性の電子数 − 反結合性の電子数）÷ 2。0 なら分子にならず、大きいほど結合は強く短い。',
  sym:[['ce',R`\text{結合次数}`,'結合の強さの目安']],
@@ -1372,7 +1539,7 @@ $$\ce{\text{結合次数}}=\frac{(\text{結合性の電子数})-(\text{反結合
 - O₂ $(\dots)(3\sigma_g)^2(1\pi_u)^4(1\pi_g)^2$ で 2（0.12 nm）、F₂ 1（0.14 nm）、Ne₂ 0
 
 結合次数0の分子はできない。次数が高いほど結合距離は短い傾向がある。元素が違うと原子の大きさも違うので、同じ元素で比べると分かりやすい：$\text{O}_2^+$ 1.5（0.112 nm）、$\text{O}_2$ 2（0.121）、$\text{O}_2^-$ 1.5（0.133）、$\text{O}_2^{2-}$ 1（0.149）。`,
- deps:['sc-homo-diagram','sc-pauli-hund'],src:[['資料','9.8–9.9 配布資料 p.181–183（表9.1–9.2）']]},
+ deps:['sc-homo-diagram','sc-pauli-hund'],src:[['資料','9.8–9.9 配布資料 p.182–184（表9.1–9.2）']]},
 {id:'sc-hetero-rules',s:'sc',c:14,k:'概念',t:'異核2原子分子のダイアグラムの描き方',sh:'異核分子のルール',
  g:'ルールは等核と同じだが、原子軌道のエネルギーが原子ごとに違う。s 軌道は分子軸まわりに回転対称なので、相手の s か pz としか組まない。',
  sym:[['ce',R`\sigma,\pi`,'分子軌道の種類']],
@@ -1387,7 +1554,7 @@ $$\ce{\text{結合次数}}=\frac{(\text{結合性の電子数})-(\text{反結合
 4つめが等核よりも一般的な形になっている。s と p の組み合わせを扱う必要があるため。分子軸（$z$）まわりに回転対称なのは s と $p_z$ だけなので、**一方の原子の s 軌道は、相手の s か $p_z$ としか分子軌道をつくらない。** 中心対称がないので g/u は付けない。
 
 正しく描くには、原子軌道どうしの相対的なエネルギーを知っておく必要がある。`,
- deps:['sc-mo-rules','sc-sigma-pi'],src:[['資料','10.1 配布資料 p.184']]},
+ deps:['sc-mo-rules','sc-sigma-pi'],src:[['資料','10.1 配布資料 p.185']]},
 {id:'sc-lih-hf',s:'sc',c:14,k:'例',t:'LiH と HF：非結合性軌道',sh:'LiH と HF',
  g:'LiH では H 1s と Li 2s が組み、Li 1s はそのまま残る。HF では H 1s と F 2pz だけが組み、F のほかの軌道は結合に関わらない非結合性軌道になる。',
  sym:[['ce',R`1\sigma,2\sigma,3\sigma`,'分子軌道（低い順）']],
@@ -1397,8 +1564,16 @@ $$\ce{\text{結合次数}}=\frac{(\text{結合性の電子数})-(\text{反結合
 - $2\sigma$：ほぼ H 1s。エネルギーも H 1s に近い。分子軌道は、エネルギーの近い原子軌道の性質を強く受け継ぐ。
 - $3\sigma$：主に Li 2s。H 1s と逆位相で組むので H–Li の間に節があり、反結合性。
 
-**フッ化水素 HF**：エネルギーが近い H 1s と F 2p が組むが、s と組めるのは $2p_z$ だけ。F の 1s、2s、$2p_x$、$2p_y$ はエネルギーが変わらないまま分子軌道に移る。安定化も不安定化もしないので結合に関わらず、**非結合性軌道** と呼ぶ。`,
- deps:['sc-hetero-rules'],src:[['資料','10.2–10.3 配布資料 p.185–186（図10.1–10.4）']]},
+**フッ化水素 HF**：エネルギーが近い H 1s と F 2p が組むが、s と組めるのは $2p_z$ だけ。F の 1s、2s、$2p_x$、$2p_y$ はエネルギーが変わらないまま分子軌道に移る。安定化も不安定化もしないので結合に関わらず、**非結合性軌道** と呼ぶ。
+
+::fig mo-lih
+
+::fig mo-hf
+
+**図の読み方**：LiH では価電子2個（H 1s の1個と Li 2s の1個）が $2\sigma$ に入る。$2\sigma$ は H 1s に近い高さにあり、電子が H 側に寄る（H が δ−）。Li 1s の2個は $1\sigma$ にそのまま残る。HF では H 1s と F $2p_z$ から結合性 $3\sigma$ と反結合性 $4\sigma$ ができ、$3\sigma$ は F 2p に近いので電子は F 側に寄る（F が δ−）。F の 1s、2s、$2p_x$、$2p_y$ は高さを変えずに $1\sigma$、$2\sigma$、$1\pi$ になる（灰色＝非結合性）。電子配置は $(1\sigma)^2(2\sigma)^2(3\sigma)^2(1\pi)^4$。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.186–187（§10.2–10.3、図10.1、図10.3）、分極の説明は PDF p.189–190（§10.5）。`,
+ deps:['sc-hetero-rules'],src:[['資料','10.2–10.3 配布資料 p.186–187（図10.1–10.4）']]},
 {id:'sc-co',s:'sc',c:14,k:'例',t:'一酸化炭素と孤立電子対',sh:'CO と孤立電子対',
  g:'第2周期どうしでは 1s は組まない。CO の 5σ 軌道は炭素の 2s の性質を強くもち、炭素の外側に張り出す。そこに入る2個の電子が孤立電子対。',
  sym:[['ce',R`5\sigma`,'CO の分子軌道'],['ck',R`n`,'主量子数']],
@@ -1406,8 +1581,14 @@ $$\ce{\text{結合次数}}=\frac{(\text{結合性の電子数})-(\text{反結合
 
 $n=1$ と $n=2$ の軌道はエネルギーが大きく離れているので（[[sc-hlike]]）互いに組まず、2つの原子の 1s どうしも離れていることが多い。結果として $1\sigma,2\sigma$ はそれぞれの原子の 1s とほぼ同じ。
 
-CO で特徴的なのは、C と O の $2p_z$ からなる **5σ 軌道**。炭素は 2s と 2p のエネルギーが近いので、5σ は炭素の 2s の性質も強くもつ（実際には同じ対称性の原子軌道がいくつも混ざる）。そのため炭素の外側に大きく張り出し、電子も炭素の外側に集まる。こうした張り出した軌道に入った電子対を **孤立電子対**（非共有電子対）と呼ぶ。結合にはほとんど効かないが、多原子分子では分子の形を左右する。`,
- deps:['sc-hetero-rules','sc-homo-diagram'],src:[['資料','10.4 配布資料 p.187–188（図10.5–10.6）']]},
+CO で特徴的なのは、C と O の $2p_z$ からなる **5σ 軌道**。炭素は 2s と 2p のエネルギーが近いので、5σ は炭素の 2s の性質も強くもつ（実際には同じ対称性の原子軌道がいくつも混ざる）。そのため炭素の外側に大きく張り出し、電子も炭素の外側に集まる。こうした張り出した軌道に入った電子対を **孤立電子対**（非共有電子対）と呼ぶ。結合にはほとんど効かないが、多原子分子では分子の形を左右する。
+
+::fig mo-co
+
+**図の読み方**：$1\sigma$、$2\sigma$ はそれぞれ O 1s、C 1s と同じ高さで、組む相手がない（灰色）。価電子10個は $3\sigma,4\sigma,1\pi,5\sigma$ に入り、電子配置は $(1\sigma)^2(2\sigma)^2(3\sigma)^2(4\sigma)^2(1\pi)^4(5\sigma)^2$。最も上の占有軌道 $5\sigma$ が炭素側の孤立電子対。資料の図では 1π が 5σ より下にある。
+
+::cite 出典：『構造化学2026 配布資料』PDF p.188–189（§10.4、図10.5–10.6、脚注1–3）。電子配置の式は図10.5 の矢印から本サイトで書き起こした。`,
+ deps:['sc-hetero-rules','sc-homo-diagram'],src:[['資料','10.4 配布資料 p.188–189（図10.5–10.6）']]},
 {id:'sc-polarity',s:'sc',c:14,k:'定理',t:'分子の極性を分子軌道から説明する',sh:'分子の極性',
  g:'分子軌道はエネルギーの近い原子軌道に似る。その軌道の電子2個は、そちらの原子に少し多く配分される。だから LiH では H が δ−、HF では F が δ− になる。',
  sym:[['ck',R`\delta`,'電子の偏りの量'],['ck',R`Z`,'核電荷']],
@@ -1416,7 +1597,7 @@ CO で特徴的なのは、C と O の $2p_z$ からなる **5σ 軌道**。炭�
 **LiH**：$1\sigma$ はほぼ Li 1s で、その2電子は完全に Li のもの。$2\sigma$ は H 1s と Li 2s からなるが、エネルギーは H 1s に近い。2電子は H に $1+\ck\delta$、Li に $1-\delta$ と配分され、Li（$Z=3$）の電子は $3-\delta$、H（$Z=1$）は $1+\delta$。よって H が δ−、Li が δ+。
 
 **HF**：$3\sigma,4\sigma$ 以外は完全に F のもの。$3\sigma$ は H 1s と F 2p からなるが、エネルギーは F 2p に近い。2電子は H に $1-\delta$、F に $1+\delta$ となり、F（$Z=9$）の電子は $9+\delta$。よって H が δ+、F が δ−。`,
- deps:['sc-lih-hf'],src:[['資料','10.5 配布資料 p.188–189（図10.7）']]},
+ deps:['sc-lih-hf'],src:[['資料','10.5 配布資料 p.189–190（図10.7）']]},
 {id:'sc-dof',s:'sc',c:15,k:'定理',t:'分子運動の自由度：並進・回転・振動',sh:'運動の自由度',
  g:'N 原子の分子の全自由度は 3N。並進3、回転3（直線分子は2）を引いた残りが振動で、3N − 6（直線分子は 3N − 5）。並進のエネルギーは量子化を考えなくてよい。',
  sym:[['ck',R`N`,'原子の数'],['ck',R`a,b,c`,'箱の辺の長さ']],
@@ -1433,7 +1614,7 @@ CO で特徴的なのは、C と O の $2p_z$ からなる **5σ 軌道**。炭�
 全自由度は各原子核が自由に動く場合の $3\ck N$。2原子分子では $3+2+1=6=3\times2$ で一致する。これを使うと多原子分子の振動の自由度は
 
 $$\text{振動}=3N-6\quad(\text{直線分子は }3N-5)$$`,
- deps:['sc-box3d'],src:[['資料','11.1–11.2 配布資料 p.190–191（図11.1）']]},
+ deps:['sc-box3d'],src:[['資料','11.1–11.2 配布資料 p.191–192（図11.1）']]},
 {id:'sc-vib',s:'sc',c:15,k:'定理',t:'ポテンシャル曲線と振動エネルギー',sh:'分子の振動準位',
  g:'核間距離ごとの電子エネルギーがポテンシャル曲線。底の近くは放物線なので調和振動子になり、準位は ℏω の等間隔。CO で約 3×10⁻²⁰ J、赤外光にあたる。',
  sym:[['cv',R`r`,'核間距離'],['ck',R`r_e,k,\mu`,'平衡核間距離・バネ定数・換算質量'],['ce',R`U(r),\ E_v`,'ポテンシャル曲線・振動エネルギー'],['ck',R`v`,'振動量子数']],
@@ -1448,7 +1629,7 @@ $$\ce{E_v}=\hbar\omega\left(\ck v+\tfrac12\right),\qquad \omega=\sqrt{k/\mu},\qu
 準位は $\hbar\omega$ の等間隔で、$v=0$ にもゼロ点エネルギー $\hbar\omega/2$ がある。
 
 見積もり：1 kg で 1 cm 伸びるバネ（$k=980$ N/m）と CO の $\mu=6.86$ u $=1.14\times10^{-26}$ kg で、$\omega=2.93\times10^{14}$ s⁻¹、$\hbar\omega=3.0\times10^{-20}$ J。光の波長にすると約 6.6 µm（実測は 4.6 µm）で **赤外**。振動準位間の遷移のスペクトルは振動スペクトル（赤外スペクトル）と呼ばれる。`,
- deps:['sc-ho','sc-reduced','sc-bonding'],src:[['資料','11.3 配布資料 p.191–193（図11.2）']]},
+ deps:['sc-ho','sc-reduced','sc-bonding'],src:[['資料','11.3 配布資料 p.192–194（図11.2）']]},
 {id:'sc-rot-spec',s:'sc',c:15,k:'定理',t:'回転エネルギーと回転スペクトル',sh:'回転スペクトル',
  g:'回転準位は E_J = ℏ²J(J+1)/2I で、間隔が 2·ℏ²/2I ずつ広がる。スペクトル線の間隔から慣性モーメント、さらに核間距離が求まる。',
  sym:[['ck',R`J`,'回転量子数'],['ck',R`I,\mu,r`,'慣性モーメント・換算質量・核間距離'],['ce',R`E_J`,'回転エネルギー']],
@@ -1461,7 +1642,7 @@ $$\ce{E_J}=\frac{\hbar^2\ck J(\ck J+1)}{2\ck I},\qquad I=\mu r^2,\quad J=0,1,2,\
 CO（$r=0.12$ nm）では $I=1.64\times10^{-46}$ kg·m²、$2\hbar^2/2I=6.8\times10^{-23}$ J、波長約 3 mm で **電波**（マイクロ波・ミリ波）。回転スペクトル（マイクロ波スペクトル）とも呼ぶ。
 
 線の間隔から $I$ が分かり、$\mu$ は原子量から計算できるので $r=\sqrt{I/\mu}$ で核間距離が決まる。5原子程度までの分子なら、結合長や結合角を精密に決める手段になる。`,
- deps:['sc-rot3d','sc-reduced'],src:[['資料','11.4 配布資料 p.193–194（図11.3–11.4）']]},
+ deps:['sc-rot3d','sc-reduced'],src:[['資料','11.4 配布資料 p.194–195（図11.3–11.4）']]},
 {id:'sc-levels',s:'sc',c:15,k:'概念',t:'電子・振動・回転の準位の階層',sh:'エネルギー準位の階層',
  g:'電子状態ごとに振動準位があり、振動準位ごとに回転準位がある。間隔は回転 10⁻²² J < 振動 10⁻²⁰ J < 電子 10⁻¹⁸ J と、100〜1000倍ずつ違う。',
  sym:[['ce',R`\Delta E`,'準位の間隔']],
@@ -1474,7 +1655,7 @@ CO（$r=0.12$ nm）では $I=1.64\times10^{-46}$ kg·m²、$2\hbar^2/2I=6.8\time
 $$\Delta E_{\text{回転}}<\Delta E_{\text{振動}}<\Delta E_{\text{電子}}$$
 
 と、ほぼ100〜1000倍ずつ大きくなる。遷移に使う光も、回転は電波、振動は赤外、電子は可視・紫外。エネルギーそのものも同じオーダーなので、分子の全エネルギーはほぼ電子状態で決まる。`,
- deps:['sc-vib','sc-rot-spec'],src:[['資料','11.5 配布資料 p.195–196（図11.5–11.6）']]},
+ deps:['sc-vib','sc-rot-spec'],src:[['資料','11.5 配布資料 p.196–197（図11.5–11.6）']]},
 {id:'sc-selection',s:'sc',c:15,k:'定理',t:'回転・振動の光遷移には極性が必要',sh:'光遷移の条件',
  g:'光の電場は δ+ と δ− を逆向きに押すので、極性分子を回したり伸び縮みさせたりできる。極性のない N₂ や O₂ は赤外光を吸収しない。',
  sym:[['ck',R`\delta\pm`,'原子の帯電'],['cv',R`F`,'光電場から受ける力']],
@@ -1489,7 +1670,7 @@ $$\Delta E_{\text{回転}}<\Delta E_{\text{振動}}<\Delta E_{\text{電子}}$$
 **選択則（2原子分子）**：回転準位間・振動準位間の光遷移が起きるには、分子が極性をもつ必要がある。
 
 **おまけ：地球温暖化**　地表（約300 K）は赤外線を放射する。それを吸収するのは振動遷移を起こす分子。大気の大半を占める N₂ と O₂ は無極性なので赤外線を吸収せず、温暖化の原因物質とはみなされない。`,
- deps:['sc-polarity','sc-vib','sc-rot-spec'],src:[['資料','11.6 配布資料 p.196–198（図11.7–11.8）']]}
+ deps:['sc-polarity','sc-vib','sc-rot-spec'],src:[['資料','11.6 配布資料 p.197–199（図11.7–11.8）']]}
 ];
 NODES.forEach(x=>{x.deps=x.deps||[];x.kids=[];x.same=x.same||[]});
 const N=Object.fromEntries(NODES.map(x=>[x.id,x]));
@@ -1507,7 +1688,108 @@ const tex=(s,d)=>window.katex?katex.renderToString(s,{displayMode:d,throwOnError
 const chip=(id,l)=>{const x=N[id];if(!x)return esc(id);const other=cur&&x.s!==cur;return `<a href="#${id}">${esc(l||x.sh||x.t)}</a>${other?`<span class="note">（${SN[x.s].n}）</span>`:''}`};
 const inline=s=>s.split(/(\$[^$]+\$)/).map(seg=>seg.length>1&&seg[0]==='$'&&seg.at(-1)==='$'?tex(seg.slice(1,-1),false):esc(seg).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[([\w-]+)(?:\|(.+?))?\]\]/g,(m,id,l)=>chip(id,l))).join('');
 const splitQ=t=>{const out=[];let d=0,st=0;for(let i=0;i<t.length;i++){const c=t[i];if(c==='{')d++;else if(c==='}')d--;else if(d===0&&t.startsWith('\\qquad',i)&&!/[a-zA-Z]/.test(t[i+6]||'')){out.push(t.slice(st,i));st=i+6;i+=5}}out.push(t.slice(st));const r=out.map(x=>x.trim().replace(/^,|,$/g,'').trim()).filter(Boolean);return r.some(x=>/\\(begin|end)\b|&/.test(x))?[t]:r};
-const rich=s=>s.trim().split(/\n\s*\n/).map(p=>{p=p.trim();if(p.startsWith('$$')&&p.endsWith('$$')){const ps=splitQ(p.slice(2,-2));return `<div class="eq${ps.length>1?' multi':''}">${ps.map(q=>`<div>${tex(q,true)}</div>`).join('')}</div>`}const ls=p.split('\n');if(ls.every(l=>l.startsWith('- ')))return `<ul>${ls.map(l=>`<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;return `<p>${inline(p)}</p>`}).join('');
+/* ---- 図（SVG）: 本文中の「::fig キー」で呼び出す ---- */
+const FIGW=460;
+const fnum=v=>(Math.round(v*1000)/1000).toString().replace('-','−');
+function plotSVG(o){
+ const W=FIGW,H=o.h||300,ml=56,mr=16,mt=14,mb=48,pw=W-ml-mr,ph=H-mt-mb;
+ const X=x=>ml+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>mt+(o.y1-y)/(o.y1-o.y0)*ph;
+ let s=`<svg viewBox="0 0 ${W} ${H}" class="plot" role="img" aria-label="${o.aria}"><defs><clipPath id="cp-${o.id}"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+ s+=`<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" class="frame"/>`;
+ for(const t of o.xt)s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${mt+ph}" y2="${mt+ph+5}" class="tick"/><text x="${X(t)}" y="${mt+ph+19}" text-anchor="middle">${fnum(t)}</text>`;
+ for(const t of o.yt)s+=`<line x1="${ml-5}" x2="${ml}" y1="${Y(t)}" y2="${Y(t)}" class="tick"/><text x="${ml-8}" y="${Y(t)+4.5}" text-anchor="end">${fnum(t)}</text>`;
+ s+=`<text x="${ml+pw/2}" y="${H-8}" text-anchor="middle" class="ax">${o.xl}</text>`;
+ s+=`<text transform="translate(15 ${mt+ph/2}) rotate(-90)" text-anchor="middle" class="ax">${o.yl}</text>`;
+ s+=`<g clip-path="url(#cp-${o.id})">`+(o.under||(()=>''))(X,Y);
+ for(const c of o.series){let d='';const n=400;for(let i=0;i<=n;i++){const fa=c.from??o.x0,fb=c.to??o.x1,x=fa+(i/n)*(fb-fa);const y=c.f(x);if(!isFinite(y))continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(o.y0-1e3,Math.min(o.y1+1e3,y))).toFixed(1)}
+  s+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="2.2"${c.dash?` stroke-dasharray="${c.dash}"`:''}/>`}
+ s+='</g>'+(o.over||(()=>''))(X,Y);
+ if(o.legend){let ly=mt+(o.ly??16);for(const c of o.series){s+=`<line x1="${W-mr-150}" x2="${W-mr-122}" y1="${ly-4}" y2="${ly-4}" stroke="${c.c}" stroke-width="2.2"${c.dash?` stroke-dasharray="${c.dash}"`:''}/><text x="${W-mr-116}" y="${ly}">${c.label}</text>`;ly+=20}}
+ return s+'</svg>'}
+/* 準位図：L=[{x,y,w,lab,side,e,n}]（n=縮重数, e=電子数）, C=[[i,j]] 相関線 */
+function levelSVG(o){
+ const W=FIGW,H=o.h;let s=`<svg viewBox="0 0 ${W} ${H}" class="plot mo" role="img" aria-label="${o.aria}">`;
+ s+=o.pre||'';
+ const ends=[];
+ for(const L of o.L){const n=L.n||1,g=6,w=L.w||40,sw=n*w+(n-1)*g,x0=L.x-sw/2;const segs=[];for(let k=0;k<n;k++)segs.push(x0+k*(w+g));
+  ends.push({l:x0,r:x0+sw,y:L.y});
+  for(const sx of segs)s+=`<line x1="${sx}" x2="${sx+w}" y1="${L.y}" y2="${L.y}" class="lv${L.nb?' nb':''}"/>`;
+  let e=L.e||0;const per=segs.map(()=>0);for(let k=0;k<segs.length&&e>0;k++){per[k]=1;e--}for(let k=0;k<segs.length&&e>0;k++){per[k]=2;e--}
+  segs.forEach((sx,k)=>{const cx=sx+w/2;if(per[k]>=1)s+=arrow(per[k]===2?cx-5:cx,L.y,1);if(per[k]===2)s+=arrow(cx+5,L.y,-1)});
+  if(L.lab){const sd=L.side||'r';const tx=sd==='r'?x0+sw+6:sd==='l'?x0-6:L.x;const ty=sd==='t'?L.y-7:L.y+5;s+=`<text x="${tx}" y="${ty}" text-anchor="${sd==='r'?'start':sd==='l'?'end':'middle'}"${L.nb?' class="nbt"':''}>${L.lab}</text>`}}
+ for(const [i,j] of o.C||[]){const a=ends[i],b=ends[j];const [p,q]=a.r<=b.l?[a.r,b.l]:[a.l,b.r];s+=`<line x1="${p}" x2="${q}" y1="${a.y}" y2="${b.y}" class="cor"/>`}
+ return s+(o.post||'')+'</svg>'}
+function arrow(x,y,d){const h=9;const y1=y-h,y2=y+h;return d>0?`<path d="M${x} ${y2}V${y1}M${x-3} ${y1+4}L${x} ${y1}L${x+3} ${y1+4}" class="el"/>`:`<path d="M${x} ${y1}V${y2}M${x-3} ${y2-4}L${x} ${y2}L${x+3} ${y2-4}" class="el"/>`}
+const brk=(x,y)=>`<path d="M${x-7} ${y-2}l7 -4l7 4M${x-7} ${y+4}l7 -4l7 4" class="brk"/>`;
+const vaxis=(x,y0,y1,lab)=>`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y1}" class="tick"/><path d="M${x-4} ${y1+7}L${x} ${y1}L${x+4} ${y1+7}" class="tick" fill="none"/><text transform="translate(12 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" class="ax">${lab}</text>`;
+const sb=(b,s,r='')=>`${b}<tspan dy="4" font-size="0.75em">${s}</tspan><tspan dy="-4">${r}</tspan>`;
+const H2E=(()=>{const a0=0.0529177,Eh=27.2114;return(Rnm,sgn)=>{const R=Rnm/a0;const S=Math.exp(-R)*(1+R+R*R/3),J=1/R-(1+1/R)*Math.exp(-2*R),K=(1+R)*Math.exp(-R);const al=-0.5+1/R-J,be=S*(-0.5+1/R)-K;return(sgn>0?(al+be)/(1+S):(al-be)/(1-S))*Eh}})();
+const FIG={
+ 'h1s':()=>{const ax=x=>x;return {svg:plotSVG({id:'h1s',aria:'水素1s軌道のψ、|ψ|²、動径分布関数のグラフ',x0:0,x1:6,y0:0,y1:1.1,xt:[0,1,2,3,4,5,6],yt:[0,0.5,1],xl:'r / a₀（ボーア半径を単位とする距離）',yl:'各関数（最大値を1に規格化）',legend:1,ly:110,
+   series:[{f:r=>Math.exp(-r),c:'var(--fg1)',label:sb('ψ','1s',' ∝ exp(−r/a₀)')},{f:r=>Math.exp(-2*r),c:'var(--fg2)',dash:'7 4',label:'|'+sb('ψ','1s','|² ∝ exp(−2r/a₀)')},{f:r=>r*r*Math.exp(-2*r)/Math.exp(-2),c:'var(--fg3)',dash:'2 3',label:sb('P','1s',' ∝ r²exp(−2r/a₀)')}],
+   over:(X,Y)=>`<line x1="${X(1)}" x2="${X(1)}" y1="${Y(0)}" y2="${Y(1)}" class="guide"/><circle cx="${X(1)}" cy="${Y(1)}" r="4" fill="var(--fg3)"/><text x="${X(1)+8}" y="${Y(1)+28}">P の最大：r = a₀</text><text x="${X(0)+14}" y="${Y(0)-14}">原点で P = 0</text>`}),
+   cap:'図6.19（再描画）　水素1s軌道の波動関数 ψ<sub>1s</sub>、確率密度 |ψ<sub>1s</sub>|²、動径分布関数 P<sub>1s</sub>。縦軸は各関数の最大値が1になるようにスケーリングしてあるので、曲線どうしの値は比較できない（資料の図と同じ扱い）。資料は3段に分けて r/a₀ = 0〜10 を描いているが、ここでは1枚に重ね、0〜6 に縮めた。曲線は資料の式(6.39) などから計算した。',
+   src:'『構造化学2026 配布資料』PDF p.131（§6.6.1、式(6.38)(6.39)、図6.19）'}},
+ 'h2p':()=>({svg:plotSVG({id:'h2p',aria:'水素分子イオンのエネルギーE1とE2の核間距離依存性',h:320,x0:0,x1:0.5,y0:-20,y1:5,xt:[0,0.1,0.2,0.3,0.4,0.5],yt:[-20,-15,-10,-5,0,5],xl:'核間距離 R / nm',yl:'エネルギー E / eV',legend:1,
+   series:[{f:R=>H2E(R,1),from:0.012,c:'var(--fg1)',label:'E₁（結合性）'},{f:R=>H2E(R,-1),from:0.03,c:'var(--fg2)',dash:'7 4',label:'E₂（反結合性）'}],
+   under:(X,Y)=>`<line x1="${X(0)}" x2="${X(0.5)}" y1="${Y(-13.606)}" y2="${Y(-13.606)}" class="guide"/>`,
+   over:(X,Y)=>`<circle cx="${X(0.1319)}" cy="${Y(-15.37)}" r="4" fill="var(--fg1)"/><text x="${X(0.1319)+6}" y="${Y(-15.37)+22}">極小 R = 0.132 nm, E ≈ −15.4 eV</text><text x="${X(0.5)-4}" y="${Y(-13.606)+18}" text-anchor="end">解離極限 ${sb('E','1s',' = −13.6 eV')}</text><text x="${X(0.075)}" y="${Y(2.2)}">← 短距離：核間反発で急上昇</text>`}),
+   cap:'図8.7（再描画）　水素分子イオン H₂⁺ のエネルギー E₁ = (α+β)/(1+S)、E₂ = (α−β)/(1−S) の核間距離依存性。破線の水平線は水素原子1s軌道のエネルギー E<sub>1s</sub>。曲線は、水素原子1s軌道で作った α・β・S の解析式（一般的な教科書にある式で、資料には式としては載っていない）から本サイトで計算した。資料の図の軸範囲（R = 0〜0.5 nm、E = −20〜5 eV）と、極小位置 R = 0.132 nm を再現している。',
+   src:'『構造化学2026 配布資料』PDF p.163（§8.4.6、式(8.18)、図8.7）'}),
+ 'mo-o2':()=>({svg:homoSVG(false),cap:'図9.9 左（模式図・電子を追加）　分子軌道間の反発を考えない場合の等核2原子分子のエネルギーダイアグラム。O₂, F₂, Ne₂ に対応する。電子（矢印）は O₂（16電子）について表9.1の電子配置どおりに本サイトで書き加えた。縮重した 1π<sub>g</sub> の2本には、フントの規則でスピンをそろえて1個ずつ入る。エネルギーは定性的で、間隔は正確ではない（資料も同じ注記）。',src:'『構造化学2026 配布資料』PDF p.182（§9.7–9.8、図9.9）、PDF p.183（表9.1）'}),
+ 'mo-n2':()=>({svg:homoSVG(true),cap:'図9.9 右（模式図・電子を追加）　同じ対称性の分子軌道どうしの反発を考えた場合。B₂, C₂, N₂ に対応し、3σ<sub>g</sub> が 1π<sub>u</sub> より上に押し上げられる。電子は N₂（14電子）について表9.1どおりに本サイトで書き加えた。エネルギーは定性的。',src:'『構造化学2026 配布資料』PDF p.182（§9.7、図9.9 右）、PDF p.183（表9.1）'}),
+ 'mo-lih':()=>({svg:lihSVG(),cap:'図10.1（模式図）　水素化リチウム LiH のエネルギーダイアグラム。左端の数値（0, −5.3, −13.6, −67.4 eV）は資料の図10.1 左側にある原子軌道エネルギー。分子軌道の高さは定性的。中央が分子軌道、点線は原子軌道との対応。灰色のラベルは結合に関わらない軌道。',src:'『構造化学2026 配布資料』PDF p.186（§10.2、図10.1）'}),
+ 'mo-hf':()=>({svg:hfSVG(),cap:'図10.3（模式図）　フッ化水素 HF のエネルギーダイアグラム。左端の数値（−13.6, −19.9, −42.8, −718 eV）は資料の図10.3 左側にある原子軌道エネルギー。≈ は縦軸の省略。灰色のラベルは非結合性軌道（1σ, 2σ, 1π）。',src:'『構造化学2026 配布資料』PDF p.187（§10.3、図10.3）'}),
+ 'mo-co':()=>({svg:coSVG(),cap:'図10.5（模式図）　一酸化炭素 CO のエネルギーダイアグラム。資料の図には目盛の数値がないため、ここでも高さは定性的。点線は主な対応だけを示した（資料の図はより多くの線で混ざり合いを示している）。≈ は縦軸の省略。',src:'『構造化学2026 配布資料』PDF p.188（§10.4、図10.5）'})
+};
+function homoSVG(swap){
+ const xa=92,xm=240,xb=390,y1s=372;
+ const yp=96,ys=196;
+ const mo=swap?{'3σu':40,'1π<sub>g</sub>':72,'3σ<sub>g</sub>':104,'1π<sub>u</sub>':136,'2σu':176,'2σg':236}:{'3σu':40,'1π<sub>g</sub>':76,'1π<sub>u</sub>':116,'3σ<sub>g</sub>':146,'2σu':176,'2σg':226};
+ const ne=swap?{a2p:3,'1π<sub>u</sub>':4,'3σ<sub>g</sub>':2,'1π<sub>g</sub>':0}:{a2p:4,'1π<sub>u</sub>':4,'3σ<sub>g</sub>':2,'1π<sub>g</sub>':2};
+ const L=[
+  {x:xa,y:y1s,lab:'1s',side:'l',e:2},{x:xb,y:y1s,lab:'1s',side:'r',e:2},
+  {x:xm,y:y1s+22,lab:sb('1σ','g'),e:2},{x:xm,y:y1s-20,lab:sb('1σ','u'),e:2},
+  {x:xa,y:ys,lab:'2s',side:'l',e:2},{x:xb,y:ys,lab:'2s',side:'r',e:2},
+  {x:xm,y:mo['2σg'],lab:sb('2σ','g'),e:2},{x:xm,y:mo['2σu'],lab:sb('2σ','u'),e:2},
+  {x:xa,y:yp,n:3,w:22,lab:'2p',side:'l',e:ne.a2p},{x:xb,y:yp,n:3,w:22,lab:'2p',side:'r',e:ne.a2p},
+  {x:xm,y:mo['3σ<sub>g</sub>'],lab:sb('3σ','g'),e:ne['3σ<sub>g</sub>']},{x:xm,y:mo['1π<sub>u</sub>'],n:2,w:30,lab:sb('1π','u'),e:ne['1π<sub>u</sub>']},
+  {x:xm,y:mo['1π<sub>g</sub>'],n:2,w:30,lab:sb('1π','g'),e:ne['1π<sub>g</sub>']},{x:xm,y:mo['3σu'],lab:sb('3σ','u'),e:0}];
+ const C=[[0,2],[1,2],[0,3],[1,3],[4,6],[5,6],[4,7],[5,7]];for(const j of [10,11,12,13])C.push([8,j],[9,j]);
+ return levelSVG({h:410,aria:swap?'N2型の等核2原子分子の分子軌道エネルギー図':'O2型の等核2原子分子の分子軌道エネルギー図',L,C,
+  pre:`<text x="${xa}" y="16" text-anchor="middle" class="hd">${swap?'N':'O'} 原子</text><text x="${xm}" y="16" text-anchor="middle" class="hd">${swap?'N₂':'O₂'} 分子</text><text x="${xb}" y="16" text-anchor="middle" class="hd">${swap?'N':'O'} 原子</text>`+vaxis(30,400,30,'エネルギー（定性的）')+brk(30,300),
+  post:''})}
+function lihSVG(){
+ const yE=e=>e>-20?40+(-e)*14:330+(-e-67.4)*0;const xa=120,xm=250,xb=360;
+ const L=[{x:xa,y:yE(-13.6),lab:'H 1s',side:'l',e:1},{x:xb,y:yE(-5.3),lab:'Li 2s',side:'r',e:1},{x:xb,y:330,lab:'Li 1s',side:'r',e:2},
+  {x:xm,y:yE(-17),lab:'2σ',e:2},{x:xm,y:yE(-2),lab:'3σ（反結合性）',e:0},{x:xm,y:330,lab:'1σ',e:2,nb:1}];
+ return levelSVG({h:360,aria:'水素化リチウムの分子軌道エネルギー図',L,C:[[0,3],[1,3],[0,4],[1,4],[2,5]],
+  pre:`<text x="${xa}" y="18" text-anchor="middle" class="hd">H</text><text x="${xm}" y="18" text-anchor="middle" class="hd">LiH</text><text x="${xb}" y="18" text-anchor="middle" class="hd">Li</text>`+vaxis(58,350,28,'エネルギー / eV')+
+   [[0,'0'],[-5.3,'−5.3'],[-13.6,'−13.6']].map(([e,t])=>`<line x1="54" x2="58" y1="${yE(e)}" y2="${yE(e)}" class="tick"/><text x="50" y="${yE(e)+4}" text-anchor="end" class="sm">${t}</text>`).join('')+
+   `<line x1="54" x2="58" y1="330" y2="330" class="tick"/><text x="50" y="334" text-anchor="end" class="sm">−67.4</text>`+brk(58,300),
+  post:`<text x="${xm}" y="${yE(-17)+24}" text-anchor="middle" class="note">H 1s に近い</text>`})}
+function hfSVG(){
+ const yE=e=>e>-50?40+(-e)*5.2:350;const xa=120,xm=250,xb=355;
+ const L=[{x:xa,y:yE(-13.6),lab:'H 1s',side:'l',e:1},
+  {x:xb,y:yE(-19.9),n:3,w:20,lab:'F 2p',side:'r',e:5},{x:xb,y:yE(-42.8),lab:'F 2s',side:'r',e:2},{x:xb,y:350,lab:'F 1s',side:'r',e:2},
+  {x:xm,y:yE(-6),lab:'4σ（反結合性）',e:0},{x:xm,y:yE(-19.9),n:2,w:24,lab:'1π',e:4,nb:1},{x:xm,y:yE(-25.5),lab:'3σ（結合性）',e:2},
+  {x:xm,y:yE(-42.8),lab:'2σ',e:2,nb:1},{x:xm,y:350,lab:'1σ',e:2,nb:1}];
+ return levelSVG({h:380,aria:'フッ化水素の分子軌道エネルギー図',L,C:[[0,4],[0,6],[1,4],[1,6],[1,5],[2,7],[3,8]],
+  pre:`<text x="${xa}" y="18" text-anchor="middle" class="hd">H</text><text x="${xm}" y="18" text-anchor="middle" class="hd">HF</text><text x="${xb}" y="18" text-anchor="middle" class="hd">F</text>`+vaxis(58,370,28,'エネルギー / eV')+
+   [[-13.6,'−13.6'],[-19.9,'−19.9'],[-42.8,'−42.8']].map(([e,t])=>`<line x1="54" x2="58" y1="${yE(e)}" y2="${yE(e)}" class="tick"/><text x="50" y="${yE(e)+4}" text-anchor="end" class="sm">${t}</text>`).join('')+
+   `<line x1="54" x2="58" y1="350" y2="350" class="tick"/><text x="50" y="354" text-anchor="end" class="sm">−718</text>`+brk(58,315)})}
+function coSVG(){
+ const xa=105,xm=245,xb=368;
+ const L=[{x:xa,y:388,lab:'C 1s',side:'l',e:2},{x:xb,y:410,lab:'O 1s',side:'r',e:2},
+  {x:xa,y:180,lab:'C 2s',side:'l',e:2},{x:xb,y:228,lab:'O 2s',side:'r',e:2},
+  {x:xa,y:112,n:3,w:18,lab:'C 2p',side:'l',e:2},{x:xb,y:150,n:3,w:18,lab:'O 2p',side:'r',e:4},
+  {x:xm,y:410,lab:'1σ',e:2,nb:1},{x:xm,y:388,lab:'2σ',e:2,nb:1},{x:xm,y:272,lab:'3σ',e:2},{x:xm,y:178,lab:'4σ',e:2},
+  {x:xm,y:144,n:2,w:24,lab:'1π',e:4},{x:xm,y:110,lab:'5σ（孤立電子対）',e:2},{x:xm,y:74,n:2,w:24,lab:'2π',e:0},{x:xm,y:42,lab:'6σ',e:0}];
+ return levelSVG({h:432,aria:'一酸化炭素の分子軌道エネルギー図',L,C:[[1,6],[0,7],[2,8],[3,8],[2,9],[3,9],[4,10],[5,10],[4,11],[4,12],[5,12],[4,13],[5,13]],
+  pre:`<text x="${xa}" y="18" text-anchor="middle" class="hd">C</text><text x="${xm}" y="18" text-anchor="middle" class="hd">CO</text><text x="${xb}" y="18" text-anchor="middle" class="hd">O</text>`+vaxis(30,425,28,'エネルギー（定性的）')+brk(30,330)})}
+function figHTML(k){const f=FIG[k]&&FIG[k]();if(!f)return '';return `<figure class="fig">${f.svg}<figcaption>${f.cap}<span class="fsrc">出典：${esc(f.src)}</span></figcaption></figure>`}
+
+const rich=s=>s.trim().split(/\n\s*\n/).map(p=>{p=p.trim();if(p.startsWith('::fig '))return figHTML(p.slice(6).trim());if(p.startsWith('::cite '))return `<p class="cite">${inline(p.slice(7))}</p>`;if(p.startsWith('$$')&&p.endsWith('$$')){const ps=splitQ(p.slice(2,-2));return `<div class="eq${ps.length>1?' multi':''}">${ps.map(q=>`<div>${tex(q,true)}</div>`).join('')}</div>`}const ls=p.split('\n');if(ls.every(l=>l.startsWith('- ')))return `<ul>${ls.map(l=>`<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;return `<p>${inline(p)}</p>`}).join('');
 
 const anc=id=>{const out=new Set(),st=[...N[id].deps];while(st.length){const d=st.pop();if(!out.has(d)){out.add(d);st.push(...N[d].deps)}}return out};
 const levels=ids=>{const S=new Set(ids),L={};const lv=i=>L[i]??(L[i]=Math.max(-1,...N[i].deps.filter(d=>S.has(d)).map(lv))+1);ids.forEach(lv);return L};
