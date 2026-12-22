@@ -70,7 +70,15 @@ $$\ck\beta=\int\phi_B^*\hat H\phi_A\,d\tau=E_{1s}S-\frac{1}{4\pi\epsilon_0}\int\
 
 第2項は「2つの軌道の重なり部分にいる電子と核 B の引力」。$\beta$ は $R\approx0.08$ nm で極小をとり（本サイトで計算した値）、その後0に近づく。
 
-第2項の $r_B$ を定数とみなす粗い近似では $\beta\approx\alpha S$。$S$ が1に近い領域ではよく合う。`,
+第2項の $r_B$ を定数とみなす粗い近似では $\beta\approx\alpha S$。$S$ が1に近い領域ではよく合う。
+
+**積分を実行した結果**（本サイトによる補足）：$\rho=R/a_0$、$E_h=\dfrac{e^2}{4\pi\epsilon_0a_0}=27.2$ eV とすると
+
+$$S=e^{-\rho}\left(1+\rho+\frac{\rho^2}3\right),\qquad \alpha=E_{1s}+E_h\,e^{-2\rho}\left(1+\frac1\rho\right)$$
+
+$$\beta=E_{1s}S+E_h\left[\frac S\rho-(1+\rho)e^{-\rho}\right]$$
+
+平衡核間距離 $R=0.132$ nm（$\rho=2.49$）では $S=0.460$、$\alpha=-13.35$ eV、$\beta=-9.10$ eV。$\alpha S=-6.14$ eV と比べて $\beta$ のほうが低く、$\delta=\beta-\alpha S=-2.96$ eV。この差が結合をつくる。`,
  deps:['sc-secular','sc-h-s'],src:[['資料','8.4.2–8.4.5 配布資料 p.157–162（図8.2–8.6）']]},
 {id:'sc-bonding',s:'sc',c:12,k:'定理',t:'結合性軌道と反結合性軌道',sh:'結合性・反結合性軌道',
  g:'φA + φB（同位相）はエネルギー E₁ が R = 0.132 nm で極小になり結合をつくる。φA − φB（逆位相）は核の間に節があり、近づくほど不安定で結合しない。',
@@ -106,5 +114,18 @@ $$E_1\approx E_{1s}+\ce\Delta,\quad E_2\approx E_{1s}-\ce{\Delta^*},\qquad \Delt
 ここでの $\Delta,\Delta^*$ は $\delta$ と同じく **負の数** で、$E_1$ は $|\Delta|$ だけ下がり、$E_2$ は $|\Delta^*|$ だけ上がる。
 
 $0\le S\le1$ より $|\Delta|\le|\Delta^*|$：**反結合性軌道の不安定化のほうが、結合性軌道の安定化より大きい**。H₂⁺ では電子が $\psi_1$ に入るので、水素原子＋陽子に分かれるより分子のほうが安定。`,
- deps:['sc-bonding'],src:[['資料','8.6 配布資料 p.165–168（図8.9–8.10）']]}
+ proof:[R`$\beta=\alpha S+\delta$ を入れると $E_1=\dfrac{\alpha+\alpha S+\delta}{1+S}=\alpha+\dfrac\delta{1+S}$。`,R`$E_2=\dfrac{\alpha-\alpha S-\delta}{1-S}=\alpha-\dfrac\delta{1-S}$。`,R`$R=0.132$ nm の数値（[[sc-integrals]]）を入れると $\Delta=-2.96/1.460=-2.02$ eV、$\Delta^*=-2.96/0.540=-5.47$ eV。$E_1=-15.4$ eV、$E_2=-7.9$ eV。`,R`$|\Delta^*|$ は $|\Delta|$ の約2.7倍。差のもとは $S$ で、$S=0$ なら等しくなる。`],
+ deps:['sc-bonding'],src:[['資料','8.6 配布資料 p.165–168（図8.9–8.10）']]},
+{id:'sc-q12',s:'sc',c:12,k:'演習',t:'確認問題 8：変分法と分子軌道',sh:'確認問題 8',
+ g:'変分原理の計算練習、永年方程式の解き方、結合性軌道の電子密度。',
+ sym:[],
+ body:R`本サイトで作った確認問題（資料にはない）。
+
+**(1)** 幅 $L$ の箱の基底状態を、試行関数 $\chi=x(L-x)$ で近似する。エネルギーを求め、厳密な値と比べよ。
+
+**(2)** $S=0$ とみなして、$\alpha=-13$ eV、$\beta=-3$ eV の永年方程式を解き、エネルギーと規格化した係数を求めよ。
+
+**(3)** 核の中点で、$\psi_1$ と $\psi_2$ の電子密度はそれぞれいくらか。$\phi_A$ と $\phi_B$ の中点での値を $\phi_0$ とする。別々の原子に電子が半分ずついる場合の密度 $\frac12(\phi_A^2+\phi_B^2)$ と比べよ。`,
+ proof:[R`(1) $\int_0^L\chi^2dx=\dfrac{L^5}{30}$。$\hat H\chi=-\dfrac{\hbar^2}{2m}(-2)=\dfrac{\hbar^2}m$ なので $\int\chi\hat H\chi\,dx=\dfrac{\hbar^2}m\cdot\dfrac{L^3}6$。$E=\dfrac{5\hbar^2}{mL^2}$。`,R`厳密な値は $\dfrac{h^2}{8mL^2}=\dfrac{\pi^2\hbar^2}{2mL^2}=4.935\dfrac{\hbar^2}{mL^2}$。試行関数のほうが1.3%高い。変分原理のとおり、下回ることはない。`,R`(2) $(E-\alpha)^2=\beta^2$ から $E=\alpha\pm\beta$、つまり $-16$ eV と $-10$ eV。係数は $c_A=c_B=\frac1{\sqrt2}$（低いほう）と $c_A=-c_B=\frac1{\sqrt2}$。$\beta$ が負なので、$\alpha+\beta$ のほうが低い。`,R`(3) $\psi_1^2=\dfrac{(2\phi_0)^2}{2(1+S)}=\dfrac{2\phi_0^2}{1+S}$、$\psi_2^2=0$。別々の場合は $\phi_0^2$。$S<1$ なので $\psi_1$ では増え、$\psi_2$ では節になって0になる。`],
+ deps:['sc-variation','sc-secular','sc-bonding'],src:[['本サイト','自作の確認問題と解答']]}
 );
