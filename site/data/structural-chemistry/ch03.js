@@ -18,7 +18,9 @@ $$-\frac{\ck\hbar^2}{2\ck m}\frac{d^2\cv\psi}{dx^2}+\cf{U(x)}\cv\psi=\ce{E}\cv\p
 
 $$\cf{\hat q_i}=\cv{q_i}\times,\qquad \cf{\hat p_i}=-i\ck\hbar\frac{\partial}{\partial \cv{q_i}}\qquad\Longrightarrow\qquad \cf{\hat H}=\frac{\cf{\hat p}^2}{2m}+U(x)=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+U(x)$$
 
-符号を $+i\hbar$ にしても $\hat p^2$ は同じだが、ド・ブロイ波 $Ae^{i(p/\hbar)(x+vt)}$ に作用させたとき固有値が $+p$ になるよう $-i\hbar$ を選ぶ。
+符号を $+i\hbar$ にしても $\hat p^2$ は同じだが、$+x$ 向きに進むド・ブロイ波 $Ae^{i(p/\hbar)(x-vt)}$（$p>0$）に作用させたとき固有値が $+p$ になるよう $-i\hbar$ を選ぶ。
+
+（資料の式(3.12)は波を $e^{i\alpha(x+vt)}$ と書いているが、$\alpha>0$ のこの波は $-x$ 向きに進む。運動量の向きと波の進む向きがそろうように、本サイトでは $x-vt$ に直した。$x$ で微分する計算と結論は変わらない。）
 
 量子論の講義の位置演算子 [[def-position]] と同じもので、$[\hat x,\hat p]=i\hbar$（[[thm-xp]]）の出どころでもある。`,
  deps:['sc-tise'],same:['def-position'],src:[['資料','3.3 配布資料 p.34–35']]},

@@ -7,12 +7,12 @@ NODES.push(
 
 $$\cf{\hat H}=-\frac{\hbar^2}{2\ck m}\cf{\nabla^2}-\frac{\ck e^2}{4\pi\ck{\epsilon_0}\cv r}$$
 
-ラプラシアンを [[sc-polar]] の極座標で書き、両辺に $r^2$ を掛けて $\psi=\ce{f(r)}\,\ce{g(\theta,\phi)}$ とおくと、$r$ だけの部分と角度だけの部分に分かれる（[[sc-separable]]）。分離定数を $C$ とすると、角度部分は
+ラプラシアンを [[sc-polar]] の極座標で書き、両辺に $2\ck m\cv r^2$ を掛けて $\psi=\ce{f(r)}\,\ce{g(\theta,\phi)}$ とおくと、$r$ だけの部分と角度だけの部分に分かれる（[[sc-separable]]）。分離定数を $C$ とすると、角度部分は
 
 $$-\hbar^2\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right)+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right]g=C\,g$$
 
 これは3次元の剛体回転子 [[sc-rot3d]] と同じ方程式なので、解は球面調和関数 $Y_{l,m}$、定数は $C=\hbar^2l(l+1)$（$l=0,1,2,\dots$、$|m|\le l$）。残る動径部分は [[sc-h-radial]] で解く。`,
- proof:[R`ラプラシアンを極座標で書いた方程式の両辺に $r^2$ を掛ける。`,R`$\psi=f(r)g(\theta,\phi)$ を代入し、$fg$ で割る。`,R`$r$ だけの項と $(\theta,\phi)$ だけの項の和が常に0なので、それぞれ $-C$ と $C$ に等しい。`,R`角度の式は回転子の式と同一なので $C=\hbar^2l(l+1)$、$g=Y_{l,m}$。`],
+ proof:[R`ラプラシアンを極座標で書いた方程式の両辺に $2mr^2$ を掛け、右辺を左辺に移す。`,R`$\psi=f(r)g(\theta,\phi)$ を代入し、$fg$ で割る。`,R`$r$ だけの項と $(\theta,\phi)$ だけの項の和が常に0なので、それぞれ $-C$ と $C$ に等しい。`,R`角度の式は回転子の式と同一なので $C=\hbar^2l(l+1)$、$g=Y_{l,m}$。`],
  deps:['sc-polar','sc-rot3d','sc-separable','sc-tise'],src:[['資料','6.1–6.2.2 配布資料 p.103–105']]},
 {id:'sc-h-radial',s:'sc',c:10,k:'定理',t:'動径方程式の解とエネルギー準位',sh:'水素原子のエネルギー',
  g:'動径方程式はラゲールの微分方程式になり、級数が途中で切れる条件から主量子数 n が生まれる。エネルギーは n だけで決まり、ボーアの結果と一致する。',

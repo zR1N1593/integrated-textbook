@@ -110,7 +110,7 @@ $A$ を **弾性振幅**、$B$ を **吸収振幅** という。合成すると 
 
 $$\sqrt{A^2+B^2}=f_0\chi(\omega),\qquad \chi(\omega)=\frac{1}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}}$$
 
-$\chi$ を **感受率**（外力にどれだけよく応答するか）という。$\omega=\omega_0$ 付近で最大になり（**共鳴**）、そこで $\chi=1/(\gamma\omega_0)$。抵抗が小さいほど共鳴の振幅は大きい。
+$\chi$ を **感受率**（外力にどれだけよく応答するか）という。$\omega=\omega_0$ 付近で最大になり（**共鳴**）、$\omega=\omega_0$ では $\chi=1/(\gamma\omega_0)$。（振幅が最大になるのは正確には $\omega=\sqrt{\omega_0^2-\gamma^2/2}$ で、$\gamma\ll\omega_0$ なら $\omega_0$ とほぼ同じ。下の $P(\omega)$ はちょうど $\omega_0$ で最大。本サイトによる補足。）抵抗が小さいほど共鳴の振幅は大きい。
 
 ::fig vw-resonance
 

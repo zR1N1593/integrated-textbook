@@ -39,8 +39,8 @@ $$\cf{U_\theta}:=e^{-i\frac{\ck\theta}{2}\cv{\mathbf n}\cdot\boldsymbol\sigma}=\
  deps:['def-pauli','thm-solution'],src:[['資料','3.4.2 講義ノート p.46'],['課題','演習5']]},
 {id:'ex-larmor',s:'qm',c:6,k:'例',t:'一様磁場中のスピン',sh:'磁場中のスピン',
  g:'z 方向の磁場をかけると、スピンはブロッホ球上で z 軸まわりに回る（|+⟩ の位相 φ が時間とともに回る）。',
- sym:[['cf',R`H,U(t)`,'ハミルトニアン・時間発展'],['ck',R`B_z,e,m_e,c`,'磁場・電気素量・電子質量・光速']],
- body:R`古典的な一様磁場 $\mathbf B$ とスピンの相互作用は（ノートの単位系で）
+ sym:[['cf',R`H,U(t)`,'ハミルトニアン・時間発展'],['ck',R`B_z,e,m_e,c`,'磁場・電子の電荷・電子質量・光速']],
+ body:R`古典的な一様磁場 $\mathbf B$ とスピンの相互作用は（ノートの単位系で。$e$ は電子の電荷で、電子では $e<0$ と読む：本サイトによる補足）
 
 $$\cf{H}=-\frac{e}{m_ec}\,\mathbf S\cdot\mathbf B=-\frac{e\hbar}{2m_ec}\left(B_x\sigma_x+B_y\sigma_y+B_z\sigma_z\right)$$
 

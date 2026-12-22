@@ -14,7 +14,10 @@ let cur=null;
 
 const tex=(s,d)=>window.katex?katex.renderToString(s,{displayMode:d,throwOnError:false,trust:c=>c.command==='\\htmlClass',strict:'ignore',macros:{...M}}):'<code>'+esc(s)+'</code>';
 const chip=(id,l)=>{const x=N[id];if(!x)return esc(id);const other=cur&&x.s!==cur;return `<a href="#${id}">${esc(l||x.sh||x.t)}</a>${other?`<span class="note">（${SN[x.s].n}）</span>`:''}`};
-const inline=s=>s.split(/(\$[^$]+\$)/).map(seg=>seg.length>1&&seg[0]==='$'&&seg.at(-1)==='$'?tex(seg.slice(1,-1),false):esc(seg).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[([\w-]+)(?:\|(.+?))?\]\]/g,(m,id,l)=>chip(id,l))).join('');
+// 数式を先に退避してから太字・リンクを変換する（**…** の中に数式があっても太字にするため）
+const inline=s=>{const math=[];
+  const text=esc(s.replace(/\$([^$]+)\$/g,(m,t)=>`\u0000${math.push(tex(t,false))-1}\u0000`));
+  return text.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[([\w-]+)(?:\|(.+?))?\]\]/g,(m,id,l)=>chip(id,l)).replace(/\u0000(\d+)\u0000/g,(m,i)=>math[i])};
 const splitQ=t=>{const out=[];let d=0,st=0;for(let i=0;i<t.length;i++){const c=t[i];if(c==='{')d++;else if(c==='}')d--;else if(d===0&&t.startsWith('\\qquad',i)&&!/[a-zA-Z]/.test(t[i+6]||'')){out.push(t.slice(st,i));st=i+6;i+=5}}out.push(t.slice(st));const r=out.map(x=>x.trim().replace(/^,|,$/g,'').trim()).filter(Boolean);return r.some(x=>/\\(begin|end)\b|&/.test(x))?[t]:r};
 function figHTML(k){const f=FIG[k]&&FIG[k]();if(!f)return '';return `<figure class="fig">${f.svg}<figcaption>${f.cap}<span class="fsrc">出典：${esc(f.src)}</span></figcaption></figure>`}
 
