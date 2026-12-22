@@ -1,4 +1,4 @@
-/* 振動・波動論　第7章 7 波束とフーリエ変換（9 項目） */
+/* 振動・波動論　第7章 7 波束とフーリエ変換（10 項目） */
 NODES.push(
 {id:'vw-fourier-periodic',s:'vw',c:7,k:'定理',t:'進行波の重ね合わせと周期関数のフーリエ展開',sh:'周期関数のフーリエ展開',
  g:'波数 k = 2πn/L の進行波を足すと周期 L の関数になる。逆に周期 L の関数は cos kx と sin kx の和で表せ、係数は直交関係で取り出せる。',
@@ -106,7 +106,10 @@ $$\Delta x\,\Delta k\ge2\pi\qquad(7.22)$$
 
 分散がない（$\omega_k=vk$）と $u(x,t)=\frac1\pi\int_0^\infty A(k)\cos k(x-vt)\,dk=f(x-vt)$ で、波束は形を変えずに速さ $v$（位相速度＝群速度）で進む。
 
+**広がる速さの見積もり**（本サイトによる補足）：波束に含まれる波数の幅が $\Delta k$ なら、群速度には $\Delta v_g\approx\left|\dfrac{d^2\omega}{dk^2}\right|\Delta k$ のばらつきがある。時間 $t$ がたつと、波束はおよそ $\Delta v_g\,t$ だけ広がる。初めに狭い波束ほど $\Delta k$ が大きいので、速く広がる。自由な粒子の物質波では $\dfrac{d^2\omega}{dk^2}=\dfrac\hbar m$ なので、軽い粒子ほど広がりやすい。
+
 ::cite 出典：振動・波動論 第10回 PDF p.14–19（教科書 pp.143–147、式(7.17)–(7.22)、図7.7–7.9）。図は本サイトで計算して作成。`,
+ proof:[R`(7.19)：$\sin k_2x-\sin k_1x=2\cos\dfrac{(k_1+k_2)x}2\sin\dfrac{(k_2-k_1)x}2=2\cos k_{\mathrm{av}}x\,\sin\dfrac{\Delta k}2x$。`,R`(7.21)：$q=k-k_{\mathrm{av}}$ とおくと、位相は $kx-\omega_kt\approx(k_{\mathrm{av}}x-\bar\omega t)+q(x-v_gt)$。`,R`$\dfrac1\pi\displaystyle\int_{-\Delta k/2}^{\Delta k/2}\cos(\alpha+q\xi)\,dq$ で $\alpha=k_{\mathrm{av}}x-\bar\omega t$、$\xi=x-v_gt$。$\cos(\alpha+q\xi)=\cos\alpha\cos q\xi-\sin\alpha\sin q\xi$ の第2項は $q$ の奇関数なので消える。`,R`残りは $\dfrac{\cos\alpha}\pi\cdot\dfrac{2\sin(\Delta k\,\xi/2)}\xi$ で、(7.21) になる。`],
  deps:['vw-fourier-transform','vw-group'],src:[['資料','第10回 PDF p.14–19（教科書 pp.143–147、式(7.17)–(7.22)）']]},
 {id:'vw-pulse',s:'vw',c:7,k:'定理',t:'パルスと時間のフーリエ変換：ΔtΔω = 2π',sh:'パルス',
  g:'波束を1点で見るとある時間だけ振動するパルス。持続時間 Δt = Δx/v_g、振動数の幅 Δω = v_gΔk なので ΔtΔω = 2π。',
@@ -170,7 +173,15 @@ $$f(t)=\frac1{2\pi}\int_{-\infty}^{+\infty}G(\omega)e^{-i\omega t}d\omega,\qquad
 
 **補足（$2\pi$ の置き場所）**：この講義では $2\pi$ を逆変換の側に $1/2\pi$ として置く。量子力学などでは両側に $1/\sqrt{2\pi}$ ずつ置く流儀もある。どちらを使っているかを確かめてから式を比べること。
 
+**よく使う性質**（本サイトによる補足、(7.36) の約束で）：
+
+- 平行移動：$f(x-x_0)$ の変換は $e^{-ikx_0}G(k)$。位相が変わるだけで、$|G(k)|$ は変わらない。
+- 微分：$f'(x)$ の変換は $ik\,G(k)$。微分方程式が $k$ の代数の式に変わる。
+- 波を掛ける：$f(x)e^{ik_0x}$ の変換は $G(k-k_0)$。中心の波数がずれる（変調）。
+- 広さの反比例：$f(ax)$（$a>0$）の変換は $\frac1aG\left(\frac ka\right)$。横に縮めると、$k$ 空間では広がる。
+
 ::cite 出典：振動・波動論 第10回 PDF p.24–25（教科書 pp.151–152、式(7.31)–(7.37)）。$2\pi$ の流儀の注意は本サイトでの補足。`,
+ proof:[R`平行移動：$\displaystyle\int f(x-x_0)e^{-ikx}dx$ で $x'=x-x_0$ とおくと $e^{-ikx_0}\displaystyle\int f(x')e^{-ikx'}dx'$。`,R`微分：部分積分で $\displaystyle\int f'e^{-ikx}dx=\left[fe^{-ikx}\right]_{-\infty}^\infty+ik\int fe^{-ikx}dx$。$f$ が遠くで0なら境界の項は消える。`,R`変調：$\displaystyle\int f(x)e^{-i(k-k_0)x}dx=G(k-k_0)$。`,R`拡大縮小：$x'=ax$ とおくと $dx=dx'/a$、$e^{-ikx}=e^{-i(k/a)x'}$。`],
  deps:['vw-fourier-transform'],src:[['資料','第10回 PDF p.24–25（教科書 pp.151–152、式(7.31)–(7.37)）']]},
 {id:'vw-ex7-1',s:'vw',c:7,k:'演習',t:'演習 第7章[1]：直交関係 (7.8) の証明',sh:'演習7[1] 直交関係',
  g:'積を和に直す。(k ± k′)L は 2π の整数倍なので、端点で sin が0になる。',
@@ -205,5 +216,19 @@ $$f(t)=\frac1{2\pi}\int_{-\infty}^{+\infty}G(\omega)e^{-i\omega t}d\omega,\qquad
 
 **解答の扱い**：授業の解答例は見当たらなかった。下は本サイトでの自作解答。問題文は $2\pi$ を示すよう求めているが、「同じ考え方」をそのまま当てはめると積は1になる。$2\pi$ との違いは幅の定義によるもので、本サイトではこの点を注記する。`,
  proof:[R`$f=e^{-x^2/(2a^2)}$ の幅 $a$ は「$f$ が最大値の $e^{-1/2}$ 倍になる $x$」。`,R`$A(k)\propto e^{-a^2k^2/2}=e^{-k^2/(2(1/a)^2)}$ なので、同じ測り方で $\Delta k=1/a$。`,R`$\Delta x\Delta k=a\cdot\dfrac1a=1$。$a$ によらない定数になり、$a$ を大きく（$x$ で広く）すると $k$ で狭くなる。これが不確定性関係の中身。`,R`$2\pi$ について：例題7.2 の矩形では「中心から最初の0まで」で幅を測ったので $\Delta x\Delta k=2\pi$ だった。ガウス関数には0になる点がないので、同じ数値にはならない。教科書の (7.16) の $2\pi$ は大きさの目安（オーダー）として読むのがよい。`,R`補足：標準偏差で幅を定義すると（$|f|^2$ を分布とみなす量子力学の流儀）、ガウス関数は $\Delta x\Delta k=1/2$ で、これが最小値（[[thm-xp]]）。`],
- deps:['vw-ex7-4','vw-fourier-transform'],src:[['資料','第10回 PDF p.26（教科書 p.153、演習[5]）。解答例なし（本サイト自作、幅の定義について注記）']]}
+ deps:['vw-ex7-4','vw-fourier-transform'],src:[['資料','第10回 PDF p.26（教科書 p.153、演習[5]）。解答例なし（本サイト自作、幅の定義について注記）']]},
+{id:'vw-q7',s:'vw',c:7,k:'演習',t:'確認問題 第7章：フーリエ変換と波束',sh:'確認問題 第7章',
+ g:'指数関数のフーリエ変換、短いパルスの波長の幅、変換の性質の利用。',
+ sym:[],
+ body:R`本サイトで作った確認問題（資料にはない）。
+
+**(1)** $f(x)=e^{-a|x|}$（$a>0$）のフーリエ変換 $G(k)$ を求めよ。どんな形の関数か。
+
+**(2)** 長さ 100 fs（$1.0\times10^{-13}$ s）、中心波長 800 nm の光パルスがある。$\Delta t\,\Delta\omega=2\pi$ を使って、振動数の幅 $\Delta\nu$ と波長の幅を見積もれ。空間での長さはいくらか。
+
+**(3)** 幅 $a$、高さ $b$ の矩形の中心を $x_0$ に動かすと、$G(k)$ はどう変わるか。$|G(k)|$ はどうか。
+
+**(4)** 分散のない波では波束の形が変わらないことを、(7.18) を使わずに [[vw-dalembert]] から説明せよ。`,
+ proof:[R`(1) 偶関数なので $G(k)=2\displaystyle\int_0^\infty e^{-ax}\cos kx\,dx=\frac{2a}{a^2+k^2}$。共鳴の曲線と同じローレンツ型（[[vw-lorentz]]）。`,R`半値になるのは $k=\pm a$。$f$ の広がり $\frac1a$ と反比例している。時間とともに指数関数で減衰する振動のスペクトルがローレンツ型になるのも、同じ計算による。`,R`(2) $\Delta\nu=\frac{\Delta\omega}{2\pi}=\frac1{\Delta t}=1.0\times10^{13}$ Hz。$\nu=c/\lambda$ から $\Delta\lambda\approx\frac{\lambda^2}c\Delta\nu=\frac{(8.0\times10^{-7})^2}{3.0\times10^8}\times10^{13}=2.1\times10^{-8}$ m $=21$ nm。`,R`空間での長さは $c\,\Delta t=3.0\times10^{-5}$ m $=30$ µm。短いパルスは単色にはできない。`,R`(3) $G(k)=e^{-ikx_0}\dfrac{2b\sin(ka/2)}k$。大きさ $|G(k)|$ は変わらず、位相だけが変わる。位置の情報は位相に入っている。`,R`(4) 右向きの波の一般形は $f(x-vt)$ なので、どんな形の波束でも、そのまま平行移動する。`],
+ deps:['vw-fourier-transform','vw-pulse','vw-complex-ft','vw-wavepacket'],src:[['本サイト','自作の確認問題と解答']]}
 );
