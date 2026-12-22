@@ -1,4 +1,4 @@
-/* 振動・波動論　第4章 4 弦の振動とフーリエ級数（11 項目） */
+/* 振動・波動論　第4章 4 弦の振動とフーリエ級数（13 項目） */
 NODES.push(
 {id:'vw-string-eq',s:'vw',c:4,k:'定理',t:'弦の運動方程式（波動方程式）の導出',sh:'弦の波動方程式',
  g:'張力 T、線密度 σ の弦の小さな横振動は ∂²u/∂t² = v² ∂²u/∂x²、v² = T/σ に従う。おもりの番号 n が連続な位置 x に置き換わった形。',
@@ -61,6 +61,8 @@ $\omega_2,\omega_3,\dots$ を **高調波**（$\omega_2$ は倍音、$\omega_3$ 
 
 **つながり**：量子力学の箱の中の粒子（[[sc-box1d]]）も同じ境界条件で $\sin(n\pi x/L)$ になる。違いは、弦では $\omega\propto p$、粒子では $E\propto p^2$（[[sc-string]]）。
 
+**モードの見分け方**（本サイトによる補足）：$m$ 番目のモードは、両端を除いて $m-1$ 個の節をもつ。弦の中央を軽く押さえると、中央に節のある偶数番目のモードだけが残り、音が1オクターブ高くなる（ハーモニクス奏法）。張力を $1.122$ 倍にすると $\omega\propto\sqrt T$ で振動数は $1.059$ 倍、つまり半音上がる。
+
 ::cite 出典：振動・波動論 第4回 PDF p.17–21（教科書 pp.64–69、式(4.12)–(4.23)、例題4.2）。図は本サイトで作成。`,
  deps:['vw-string-eq'],same:['sc-string'],src:[['資料','第4回 PDF p.17–21（教科書 pp.64–69、式(4.12)–(4.23)、例題4.2）']]},
 {id:'vw-string-ivp',s:'vw',c:4,k:'定理',t:'初期値問題と直交関係：係数を積分で取り出す',sh:'弦の初期値問題',
@@ -121,6 +123,26 @@ $$(f,g)=\frac2L\int_0^Lf(x)g(x)\,dx\qquad(4.40)$$
 
 ::cite 出典：振動・波動論 第5回 PDF p.11–17（教科書 pp.70–75、式(4.30)–(4.40)、図4.5、例題4.3）。部分和の図は本サイトで計算して作成。`,
  deps:['vw-string-ivp'],src:[['資料','第5回 PDF p.11–17（教科書 pp.70–75、式(4.34)–(4.40)、例題4.3）']]},
+{id:'vw-string-energy',s:'vw',c:4,k:'補足',t:'補足：弦のエネルギーはモードごとの和',sh:'弦のエネルギー',
+ g:'弦の全エネルギーは、モードごとのエネルギー σLω²A²/4 の和になる。モードどうしはエネルギーをやり取りしない。',
+ sym:[['cv',R`u(x,t)`,'弦の変位'],['ck',R`\sigma,T,L`,'線密度・張力・長さ'],['ce',R`E_m`,'m 番目のモードのエネルギー']],
+ body:R`本サイトによる補足。
+
+**弦のエネルギー**：微小部分 $dx$ の運動エネルギーは $\frac12\sigma\,dx\,\dot u^2$。傾いた部分は長さが $\sqrt{1+(\partial_xu)^2}\,dx-dx\approx\frac12(\partial_xu)^2dx$ だけ伸び、張力 $T$ に逆らってその分の仕事がたまる。よって
+
+$$E=\int_0^L\left[\frac12\ck\sigma\left(\frac{\partial\cv u}{\partial t}\right)^2+\frac12\ck T\left(\frac{\partial u}{\partial x}\right)^2\right]dx$$
+
+**モードの和に代入する**：[[vw-string-ivp]] の解 $u=\sum_mA_m\sin p_mx\cos(\omega_mt+\phi_m)$ を入れると、直交関係のおかげで違うモードの積は消え
+
+$$E=\sum_{m=1}^\infty\ce{E_m},\qquad \ce{E_m}=\frac14\sigma L\,\omega_m^2A_m^2$$
+
+どの $E_m$ も時間によらない。線形な弦では、最初に各モードへ配られたエネルギーがそのまま保たれる。
+
+**例（中央をつまんで離した弦）**：例題4.3 の $A_n=\frac{8a}{n^2\pi^2}\sin\frac{n\pi}2$ では $E_n\propto n^2A_n^2\propto\frac1{n^2}$（$n$ 奇数）。$\sum_{n\,\text{奇数}}\frac1{n^2}=\frac{\pi^2}8$ なので、基本振動が全体の $\frac8{\pi^2}\approx81\%$、3倍音が $9\%$、5倍音が $3\%$ をもつ。全エネルギーは $\frac{2Ta^2}L$ で、離す前の三角形の弦に蓄えたエネルギー $\frac12T\left(\frac{2a}L\right)^2L$ と一致する。
+
+つまむ位置を端に近づけると高い倍音の割合が増え、音色が硬くなる。`,
+ proof:[R`運動エネルギー：$\dot u=-\sum_mA_m\omega_m\sin p_mx\,\sin(\omega_mt+\phi_m)$。2乗して積分すると $\int_0^L\sin p_mx\sin p_nx\,dx=\frac L2\delta_{mn}$ で $\frac12\sigma\cdot\frac L2\sum_mA_m^2\omega_m^2\sin^2(\omega_mt+\phi_m)$。`,R`張力のエネルギー：$\partial_xu=\sum_mA_mp_m\cos p_mx\,\cos(\omega_mt+\phi_m)$。$\cos$ の直交関係で $\frac12T\cdot\frac L2\sum_mA_m^2p_m^2\cos^2(\omega_mt+\phi_m)$。`,R`$\omega_m^2=\frac T\sigma p_m^2$ なので $Tp_m^2=\sigma\omega_m^2$。2つの係数がそろい、$\sin^2+\cos^2=1$ から $E_m=\frac14\sigma L\omega_m^2A_m^2$。`,R`三角形の弦：$\frac14\sigma L\cdot\frac T\sigma\frac{n^2\pi^2}{L^2}\cdot\frac{64a^2}{n^4\pi^4}=\frac{16Ta^2}{\pi^2L}\cdot\frac1{n^2}$。奇数の $n$ で足すと $\frac{16Ta^2}{\pi^2L}\cdot\frac{\pi^2}8=\frac{2Ta^2}L$。`],
+ deps:['vw-string-modes','vw-string-ivp','vw-fourier-series'],src:[['本サイト','弦のエネルギーの計算（資料にない補足）']]},
 {id:'vw-free-end',s:'vw',c:4,k:'定理',t:'自由端の弦：cos のモードと m = 0',sh:'自由端',
  g:'端の傾きが0（自由端）だとモードは cos(mπx/L)。m = 0（全体の平行移動）が加わる。展開は cos のフーリエ級数で B₀ = (1/L)∫g dx。',
  sym:[['ck',R`B_m`,'cos 展開の係数'],['cf',R`g(x)`,'初期の形']],
@@ -225,5 +247,19 @@ $$u_m(x,t)=A_m\sin\frac{m\pi}{L}x\,\cos\!\left(v\frac{m\pi}{L}t+\phi\right)$$
 
 **解答の扱い**：授業の解答例（第6回 p.12）に沿った。`,
  proof:[R`$A(x)=A\sin(px+\theta)$。$x=0$ で固定 → $A(0)=0$ → $\theta=0$。`,R`$x=L$ で自由 → $A'(L)=pA\cos pL=0$ → $pL=\dfrac\pi2,\dfrac{3\pi}2,\dots$。`,R`$u_m(x,t)=A_m\sin p_mx\cos(\omega_mt+\phi)$、$p_m=\dfrac{(2m-1)\pi}{2L}$、$\omega_m=vp_m$（$m=1,2,3,\dots$）。分散関係は境界条件によらない。`,R`検算：最低モードの波長 $\lambda_1=2\pi/p_1=4L$。弦の長さが波長の $1/4$（閉管・開管の気柱と同じ形）。`,R`よくあるミス：$p=0$ を含めてしまう。$p=0$ では $A=A\sin0=0$ で、振動していない。`],
- deps:['vw-free-end'],src:[['資料','第5回 PDF p.26（教科書 p.81、演習[9]）'],['解答','第6回 PDF p.12（授業の解答例）']]}
+ deps:['vw-free-end'],src:[['資料','第5回 PDF p.26（教科書 p.81、演習[9]）'],['解答','第6回 PDF p.12（授業の解答例）']]},
+{id:'vw-q4',s:'vw',c:4,k:'演習',t:'確認問題 第4章：弦の振動とフーリエ級数',sh:'確認問題 第4章',
+ g:'係数を見比べて初期値問題を解く、フーリエ係数の計算、級数の値。',
+ sym:[],
+ body:R`本サイトで作った確認問題（資料にはない）。
+
+**(1)** 両端固定の弦を $u(x,0)=a\sin\frac{\pi x}L+\frac a2\sin\frac{3\pi x}L$ の形から静かに離す。$u(x,t)$ を求めよ。2つのモードのエネルギーの比はいくらか。
+
+**(2)** 両端自由の弦の初期形 $g(x)=x$（$0\le x\le L$）を $\cos p_nx$ で展開せよ。
+
+**(3)** (2) の結果で $x=0$ とおき、$1+\frac1{3^2}+\frac1{5^2}+\cdots$ の値を求めよ。
+
+**(4)** 両端固定の弦を、変位0のまま初速度 $v_0\sin\frac{2\pi x}L$ で動かし始めた。$u(x,t)$ を求めよ。`,
+ proof:[R`(1) すでに $\sin p_mx$ の和なので積分はいらない。$u=a\sin\frac{\pi x}L\cos\omega_1t+\frac a2\sin\frac{3\pi x}L\cos3\omega_1t$。`,R`$E_m\propto\omega_m^2A_m^2$ なので $E_1:E_3=1:9\times\frac14=1:2.25$。振幅は半分でも、3倍音のほうが大きなエネルギーをもつ。`,R`(2) $B_0=\frac1L\int_0^Lx\,dx=\frac L2$。$B_n=\frac2L\int_0^Lx\cos\frac{n\pi x}Ldx=\frac{2L}{n^2\pi^2}(\cos n\pi-1)$。$n$ が奇数なら $-\frac{4L}{n^2\pi^2}$、偶数なら0。`,R`$x=\frac L2-\frac{4L}{\pi^2}\left(\cos\frac{\pi x}L+\frac19\cos\frac{3\pi x}L+\frac1{25}\cos\frac{5\pi x}L+\cdots\right)$。`,R`(3) $0=\frac L2-\frac{4L}{\pi^2}S$ から $S=\frac{\pi^2}8\approx1.234$。`,R`(4) 変位が0なので $\sin\omega t$ 型の時間変化になる。$u=C\sin\frac{2\pi x}L\sin\omega_2t$ で、$\dot u(x,0)=C\omega_2\sin\frac{2\pi x}L$ から $C=\frac{v_0}{\omega_2}=\frac{v_0L}{2\pi v}$。`],
+ deps:['vw-string-ivp','vw-fourier-series','vw-free-end','vw-string-energy'],src:[['本サイト','自作の確認問題と解答']]}
 );

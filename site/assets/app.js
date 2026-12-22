@@ -14,11 +14,14 @@ let cur=null;
 
 const tex=(s,d)=>window.katex?katex.renderToString(s,{displayMode:d,throwOnError:false,trust:c=>c.command==='\\htmlClass',strict:'ignore',macros:{...M}}):'<code>'+esc(s)+'</code>';
 const chip=(id,l)=>{const x=N[id];if(!x)return esc(id);const other=cur&&x.s!==cur;return `<a href="#${id}">${esc(l||x.sh||x.t)}</a>${other?`<span class="note">（${SN[x.s].n}）</span>`:''}`};
-const inline=s=>s.split(/(\$[^$]+\$)/).map(seg=>seg.length>1&&seg[0]==='$'&&seg.at(-1)==='$'?tex(seg.slice(1,-1),false):esc(seg).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[([\w-]+)(?:\|(.+?))?\]\]/g,(m,id,l)=>chip(id,l))).join('');
+// 数式を先に退避してから太字・リンクを変換する（**…** の中に数式があっても太字にするため）
+const inline=s=>{const math=[];
+  const text=esc(s.replace(/\$([^$]+)\$/g,(m,t)=>`\u0000${math.push(tex(t,false))-1}\u0000`));
+  return text.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[([\w-]+)(?:\|(.+?))?\]\]/g,(m,id,l)=>chip(id,l)).replace(/\u0000(\d+)\u0000/g,(m,i)=>math[i])};
 const splitQ=t=>{const out=[];let d=0,st=0;for(let i=0;i<t.length;i++){const c=t[i];if(c==='{')d++;else if(c==='}')d--;else if(d===0&&t.startsWith('\\qquad',i)&&!/[a-zA-Z]/.test(t[i+6]||'')){out.push(t.slice(st,i));st=i+6;i+=5}}out.push(t.slice(st));const r=out.map(x=>x.trim().replace(/^,|,$/g,'').trim()).filter(Boolean);return r.some(x=>/\\(begin|end)\b|&/.test(x))?[t]:r};
 function figHTML(k){const f=FIG[k]&&FIG[k]();if(!f)return '';return `<figure class="fig">${f.svg}<figcaption>${f.cap}<span class="fsrc">出典：${esc(f.src)}</span></figcaption></figure>`}
 
-const rich=s=>s.trim().split(/\n\s*\n/).map(p=>{p=p.trim();if(p.startsWith('::fig '))return figHTML(p.slice(6).trim());if(p.startsWith('::cite '))return `<p class="cite">${inline(p.slice(7))}</p>`;if(p.startsWith('$$')&&p.endsWith('$$')){const ps=splitQ(p.slice(2,-2));return `<div class="eq${ps.length>1?' multi':''}">${ps.map(q=>`<div>${tex(q,true)}</div>`).join('')}</div>`}const ls=p.split('\n');if(ls.every(l=>l.startsWith('- ')))return `<ul>${ls.map(l=>`<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;return `<p>${inline(p)}</p>`}).join('');
+const rich=s=>s.trim().split(/\n\s*\n/).map(p=>{p=p.trim();if(p.startsWith('::fig '))return figHTML(p.slice(6).trim());if(p.startsWith('::cite '))return `<p class="cite">${inline(p.slice(7))}</p>`;if(p.startsWith('$$')&&p.endsWith('$$')){const ps=splitQ(p.slice(2,-2));return `<div class="eq${ps.length>1?' multi':''}">${ps.map(q=>`<div>${tex(q,true)}</div>`).join('')}</div>`}const ls=p.split('\n'),li=ls.findIndex(l=>l.startsWith('- '));if(li>=0&&ls.slice(li).every(l=>l.startsWith('- ')))return (li?`<p>${inline(ls.slice(0,li).join('\n'))}</p>`:'')+`<ul>${ls.slice(li).map(l=>`<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;return `<p>${inline(p)}</p>`}).join('');
 
 const anc=id=>{const out=new Set(),st=[...N[id].deps];while(st.length){const d=st.pop();if(!out.has(d)){out.add(d);st.push(...N[d].deps)}}return out};
 const levels=ids=>{const S=new Set(ids),L={};const lv=i=>L[i]??(L[i]=Math.max(-1,...N[i].deps.filter(d=>S.has(d)).map(lv))+1);ids.forEach(lv);return L};
@@ -102,6 +105,8 @@ function showPv(a){const x=N[a.getAttribute('href').slice(1)];if(!x)return;const
 
 /* ---------- views ---------- */
 const lk=id=>{const x=N[id];return x?`<a href="#${id}">${esc(x.sh||x.t)}</a>${cur&&x.s!==cur?`<span class="note">（${SN[x.s].n}）</span>`:''}`:esc(id)};
+// 折りたたみ（proof）の呼び名：演習は解答、定理は証明、それ以外は途中式
+const pwOf=k=>k==='演習'?'解答':k==='定理'?'証明':'途中式';
 const exOf=x=>{if(x.k==='例'||x.k==='実験')return null;const seen=new Set([x.id]);let fr=[...x.kids,...x.same];
   for(let d=0;d<3&&fr.length;d++){const h=fr.find(i=>N[i].k==='例');if(h)return N[h];fr.forEach(i=>seen.add(i));fr=fr.flatMap(i=>N[i].kids).filter(i=>!seen.has(i))}return null};
 function item(x){
@@ -115,7 +120,7 @@ function item(x){
   <section class="body">${rich(x.body)}</section>
   ${ex?`<a class="ex" href="#${ex.id}"><small>例</small><b>${esc(ex.t)}</b><br>${inline(ex.g)}</a>`:''}
   <p class="meta">${x.deps.length?`前提：${dep}`:'前提：なし'}${x.kids.length?`　／　使われる先：${x.kids.map(lk).join('、')}`:''}${x.same.length?`<br>同じ内容：${x.same.map(lk).join('、')}`:''}</p>
-  <p class="acts">${x.proof?`<button data-t="proof" aria-expanded="false">${x.k==='演習'?'＋ 解答':'＋ 証明'}</button>`:''}<button data-t="srcs" aria-expanded="false">＋ 出典</button><button class="know" data-k="${id}">${known.has(id)?'✓ 理解済み':'理解したら押す'}</button></p>
+  <p class="acts">${x.proof?`<button data-t="proof" aria-expanded="false">＋ ${pwOf(x.k)}</button>`:''}<button data-t="srcs" aria-expanded="false">＋ 出典</button><button class="know" data-k="${id}">${known.has(id)?'✓ 理解済み':'理解したら押す'}</button></p>
   ${x.proof?`<ol class="proof" hidden>${x.proof.map(p=>`<li>${inline(p)}</li>`).join('')}</ol>`:''}
   <ul class="srcs" hidden>${x.src.map(([t,l])=>`<li><span>${t}</span>${esc(l)}</li>`).join('')}</ul>
   <label class="memo">自分のメモ<textarea data-m="${id}" placeholder="気づいたこと・質問を書く">${esc(memo)}</textarea></label>
@@ -242,7 +247,7 @@ applyOpt();sets();route_();
 addEventListener('hashchange',()=>route_());
 const go=e=>{const g=e.target.closest('.g .n');if(g)location.hash=g.dataset.id};
 document.addEventListener('click',e=>{go(e);
-  const tb=e.target.closest('.acts [data-t]');if(tb){const el=tb.closest('.item').querySelector('.'+tb.dataset.t),o=el.hidden;el.hidden=!o;tb.setAttribute('aria-expanded',o);const pw=tb.closest('.item').querySelector('.kind').textContent==='演習'?'解答':'証明';tb.textContent=tb.dataset.t==='proof'?(o?`− ${pw}を閉じる`:`＋ ${pw}`):(o?'− 出典を閉じる':'＋ 出典')}
+  const tb=e.target.closest('.acts [data-t]');if(tb){const el=tb.closest('.item').querySelector('.'+tb.dataset.t),o=el.hidden;el.hidden=!o;tb.setAttribute('aria-expanded',o);const pw=pwOf(tb.closest('.item').querySelector('.kind').textContent);tb.textContent=tb.dataset.t==='proof'?(o?`− ${pw}を閉じる`:`＋ ${pw}`):(o?'− 出典を閉じる':'＋ 出典')}
   const kb=e.target.closest('[data-k]');if(kb){const id=kb.dataset.k;known.has(id)?known.delete(id):known.add(id);save();kb.textContent=known.has(id)?'✓ 理解済み':'理解したら押す';side()}
   if(e.target.closest('#setbtn')){const s=$('#sets');s.hidden=!s.hidden;$('#setbtn').setAttribute('aria-expanded',!s.hidden);return}
   if(!e.target.closest('#sets'))$('#sets').hidden=true;

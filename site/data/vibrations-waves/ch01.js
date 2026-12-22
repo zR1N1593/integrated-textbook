@@ -1,4 +1,4 @@
-/* 振動・波動論　第1章 1 単振動（7 項目） */
+/* 振動・波動論　第1章 1 単振動（8 項目） */
 NODES.push(
 {id:'vw-sho',s:'vw',c:1,k:'定義',t:'単振動の解：振幅・位相・周期',sh:'単振動の解',
  g:'自由度1の振動は x = A cos(ωt + φ)。位相が 2π 進むと元に戻るので周期 T = 2π/ω。ばねでは ω = √(k/m)。',
@@ -58,7 +58,10 @@ $$\ck L\frac{d^2\cv Q}{dt^2}=-\frac{\cv Q}{\ck C}\ \ (1.11)\qquad \omega=\frac{1
 
 **力学との対応**：$m\leftrightarrow L$、$k\leftrightarrow 1/C$、$x\leftrightarrow Q$。電気と力学という違う現象が同じ方程式に従う。
 
+**小角近似はどこまで使えるか**（本サイトによる補足）：最大の振れ角を $\theta_0$（ラジアン）とすると、周期は $T\approx2\pi\sqrt{l/g}\,\left(1+\dfrac{\theta_0^2}{16}\right)$ と少し長くなる。$\theta_0=20^\circ$ で約 0.8%、$\theta_0=60^\circ$ では約 7% のずれになる。周期が振幅によらない（等時性）のは、振れが小さいときだけの性質である。
+
 ::cite 出典：振動・波動論 第1回 PDF p.15–17（教科書 pp.6–7、13、式(1.8)–(1.12)、(1.24)）。`,
+ proof:[R`エネルギー保存 $\frac12ml^2\dot\theta^2=mgl(\cos\theta-\cos\theta_0)$ から周期は $T=4\displaystyle\int_0^{\theta_0}\frac{d\theta}{\dot\theta}=4\sqrt{\frac l{2g}}\int_0^{\theta_0}\frac{d\theta}{\sqrt{\cos\theta-\cos\theta_0}}$。`,R`$\sin\frac\theta2=\sin\frac{\theta_0}2\sin\varphi$ と置き換えると $T=4\sqrt{\dfrac lg}\displaystyle\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-\kappa^2\sin^2\varphi}}$、$\kappa=\sin\dfrac{\theta_0}2$。`,R`$\kappa$ が小さいとして $\frac1{\sqrt{1-s}}\approx1+\frac s2$ で展開し、$\sin^2\varphi$ の平均 $\frac12$ を使うと $T\approx2\pi\sqrt{\dfrac lg}\left(1+\dfrac{\kappa^2}4\right)\approx2\pi\sqrt{\dfrac lg}\left(1+\dfrac{\theta_0^2}{16}\right)$。`],
  deps:['vw-sho'],src:[['資料','第1回 PDF p.15–17（教科書 pp.6–7、13、式(1.8)–(1.12)、(1.24)）']]},
 {id:'vw-superpos',s:'vw',c:1,k:'定理',t:'重ね合わせの原理と非線形性',sh:'重ね合わせの原理',
  g:'線形な運動方程式では、解の線形結合も解になる。x² のような非線形項があると成り立たない。',
@@ -133,5 +136,17 @@ $V''(0)>0$ がばね定数の役割をし、$\omega^2=V''(0)/m$（本サイト�
 
 **解答の扱い**：授業の解答例（第2回 p.9）に沿って途中式を補った。`,
  proof:[R`[5] [[vw-ex1-4]] の $f=-2k\frac{l-l_0}{l}x-\frac{kl_0}{l^3}x^3+\cdots$ で $l=l_0$ とすると1次の項が消え、$m\ddot x=-k\dfrac{x^3}{l_0^2}+O(x^5)$。右辺が $x^3$ なので非線形。`,R`[6] $V(x)=2\times\dfrac k2(L-l_0)^2=k\left(\sqrt{l_0^2+x^2}-l_0\right)^2$。`,R`$\sqrt{l_0^2+x^2}=l_0\left(1+\dfrac12\dfrac{x^2}{l_0^2}+O(x^4)\right)$ を入れると $V=k\left(\dfrac{x^2}{2l_0}\right)^2+\cdots=\dfrac{k}{4l_0^2}x^4+O(x^6)$。`,R`$f=-dV/dx=-kx^3/l_0^2$ で [5] と一致（検算）。`,R`比較：$V''(0)=0$ なので2次の項がなく、単振動にならない（[[vw-potential]] の「単振動にならない場合」(2)）。`],
- deps:['vw-ex1-4','vw-potential'],src:[['資料','第1回 PDF p.24（教科書 p.15、演習[5][6]）'],['解答','第2回 PDF p.9（授業の解答例）']]}
+ deps:['vw-ex1-4','vw-potential'],src:[['資料','第1回 PDF p.24（教科書 p.15、演習[5][6]）'],['解答','第2回 PDF p.9（授業の解答例）']]},
+{id:'vw-q1',s:'vw',c:1,k:'演習',t:'確認問題 第1章：単振動',sh:'確認問題 第1章',
+ g:'初期条件から振幅と位相を決める、ポテンシャルから振動数を求める、線形かどうかの判定。',
+ sym:[],
+ body:R`本サイトで作った確認問題（資料にはない）。
+
+**(1)** $m=0.50$ kg、$k=50$ N/m のばね振り子を、$x(0)=0.030$ m、$\dot x(0)=0.40$ m/s で動かし始めた。角振動数、振幅、初期位相、力学的エネルギーを求めよ。
+
+**(2)** ポテンシャル $V(r)=\varepsilon\left[\left(\frac{r_0}r\right)^{12}-2\left(\frac{r_0}r\right)^6\right]$ の底の位置を求め、質量 $m$ の質点の微小振動の角振動数を求めよ。
+
+**(3)** 次のうち、重ね合わせの原理が成り立つものはどれか。(a) $\ddot x=-\omega^2x-\gamma\dot x$　(b) $\ddot x=-\omega^2x-bx^3$　(c) $\ddot x=-\omega^2(t)\,x$`,
+ proof:[R`(1) $\omega=\sqrt{50/0.50}=10\ \mathrm{s^{-1}}$。$A=\sqrt{0.030^2+(0.40/10)^2}=0.050$ m。$\cos\phi=0.6$、$\sin\phi=-\dfrac{v_0}{A\omega}=-0.8$ から $\phi=-53^\circ=-0.93$ rad。`,R`$\tan\phi$ だけでは $\phi$ と $\phi+\pi$ の区別がつかない。$\cos$ と $\sin$ の両方の符号を見て決める。$E=\frac12kA^2=0.0625$ J。`,R`(2) $V'(r)=-\dfrac{12\varepsilon}{r}\left[\left(\dfrac{r_0}r\right)^{12}-\left(\dfrac{r_0}r\right)^6\right]=0$ から $r=r_0$。$V''(r_0)=\dfrac{\varepsilon}{r_0^2}(12\cdot13-2\cdot6\cdot7)=\dfrac{72\varepsilon}{r_0^2}$。$\omega=\sqrt{\dfrac{72\varepsilon}{mr_0^2}}$。`,R`(3) (a) と (c)。どの項も $x$ の1次なので線形。係数が時間によって変わってもよい。(b) は $x^3$ があるので非線形。`],
+ deps:['vw-sho','vw-potential','vw-superpos'],src:[['本サイト','自作の確認問題と解答']]}
 );

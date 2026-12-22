@@ -1,4 +1,4 @@
-/* 構造化学　第6章 3.7 平面内の回転（2 項目） */
+/* 構造化学　第6章 3.7 平面内の回転（3 項目） */
 NODES.push(
 {id:'sc-rot2d',s:'sc',c:6,k:'例',t:'平面内で回転する剛体回転子',sh:'平面内の回転',
  g:'1周して元に戻る（周期的境界条件）ため、回転の量子数 m は整数。エネルギーは m²ℏ²/2I で、±m は逆向きの回転。',
@@ -59,5 +59,18 @@ cos 型・sin 型は実関数で、エネルギーの固有関数だが、角運
 $$\cf{\hat L_z}=-i\hbar\left(x\frac{\partial}{\partial y}-y\frac{\partial}{\partial x}\right)=-i\hbar\frac{\partial}{\partial\phi},\qquad \cf{\hat L_z}\,\psi_m=\ck m\hbar\,\psi_m$$
 
 平面回転の波動関数は、ハミルトニアンと $\hat L_z$ の両方の固有関数。$m$ の符号を変えると回転の向きと $\mathbf L$ の向きが反転する。3次元版は [[sc-l3d]]。`,
- deps:['sc-rot2d','sc-operators'],src:[['資料','3.7.4 配布資料 p.64–67（図3.20–3.21）']]}
+ proof:[R`極座標 $x=r\cos\phi$、$y=r\sin\phi$ で、$r$ を止めて $\phi$ で微分する（連鎖律）。$\dfrac{\partial}{\partial\phi}=\dfrac{\partial x}{\partial\phi}\dfrac\partial{\partial x}+\dfrac{\partial y}{\partial\phi}\dfrac\partial{\partial y}=-y\dfrac\partial{\partial x}+x\dfrac\partial{\partial y}$。`,R`よって $\hat L_z=x\hat p_y-y\hat p_x=-i\hbar\left(x\dfrac\partial{\partial y}-y\dfrac\partial{\partial x}\right)=-i\hbar\dfrac\partial{\partial\phi}$。`,R`$\hat L_z\dfrac{e^{im\phi}}{\sqrt{2\pi}}=-i\hbar\cdot im\,\dfrac{e^{im\phi}}{\sqrt{2\pi}}=m\hbar\,\psi_m$。`,R`エネルギーとの関係：$\hat H=\dfrac{\hat L_z^2}{2I}=-\dfrac{\hbar^2}{2I}\dfrac{d^2}{d\phi^2}$。固有値は $\dfrac{m^2\hbar^2}{2I}$ で [[sc-rot2d]] と一致する。`],
+ deps:['sc-rot2d','sc-operators'],src:[['資料','3.7.4 配布資料 p.64–67（図3.20–3.21）']]},
+{id:'sc-q6',s:'sc',c:6,k:'演習',t:'確認問題 3.7：平面内の回転',sh:'確認問題 3.7',
+ g:'円環上の電子のモデル、重ね合わせの状態での角運動量。',
+ sym:[],
+ body:R`本サイトで作った確認問題（資料にはない）。
+
+**(1)** $e^{im\phi}$ で $m=\frac12$ が許されない理由を述べよ。
+
+**(2)** ベンゼンの6個のπ電子を、半径 $r=0.139$ nm の円周上を回る電子とみなす。1つの状態に2個ずつ下から詰めるとき、最も低い励起は $m$ がいくつからいくつへの遷移か。そのエネルギーと波長を求めよ。
+
+**(3)** $\psi=\frac1{\sqrt\pi}\cos\phi$ の状態で $L_z$ を測ると、どんな値がどんな確率で得られるか。期待値はいくらか。`,
+ proof:[R`(1) $\phi\to\phi+2\pi$ で $e^{i\pi}=-1$ 倍になり、同じ場所なのに値が違ってしまう（1価でない）。`,R`(2) $m=0$ に2個、$m=\pm1$ に4個で6個になる。励起は $|m|=1\to2$。$\Delta E=\dfrac{(4-1)\hbar^2}{2m_er^2}=\dfrac{3\times(1.055\times10^{-34})^2}{2\times9.11\times10^{-31}\times(1.39\times10^{-10})^2}=9.48\times10^{-19}$ J。$\lambda=hc/\Delta E\approx210$ nm。実際のベンゼンも紫外（約 180–260 nm）に吸収をもつ。`,R`(3) $\cos\phi=\frac12(e^{i\phi}+e^{-i\phi})$ なので $\psi=\frac1{\sqrt2}(\psi_{+1}+\psi_{-1})$。$+\hbar$ と $-\hbar$ が確率 $\frac12$ ずつ。期待値は0。`],
+ deps:['sc-rot2d','sc-lz'],src:[['本サイト','自作の確認問題と解答']]}
 );
