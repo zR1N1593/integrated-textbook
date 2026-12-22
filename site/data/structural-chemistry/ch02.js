@@ -33,7 +33,14 @@ $$\frac{d^2\cf f}{dx^2}-\ck k\,\cf f=0,\qquad \frac{d^2\cf g}{dt^2}-\ck k\ck v^2
 
 $$\cf{f(x)}=A e^{+i\ck\alpha x}+Be^{-i\ck\alpha x}$$
 
-が得られる。この考え方は膜（[[sc-membrane]]）や3次元の問題（[[sc-separable]]）でも繰り返し使う。`,
+が得られる。この考え方は膜（[[sc-membrane]]）や3次元の問題（[[sc-separable]]）でも繰り返し使う。
+
+**定在波と進行波の関係**：$\sin\alpha x\cos\omega t$ のような「位置だけの関数×時間だけの関数」は、右向きと左向きの進行波の和になっている。
+
+$$\sin\alpha x\cos\omega t=\frac12\left[\sin(\alpha x-\omega t)+\sin(\alpha x+\omega t)\right]$$
+
+$\sin(\alpha x-\omega t)=\sin\alpha(x-vt)$ は、$t$ が増えると形を保ったまま $+x$ 向きに速さ $v=\omega/\alpha$ でずれていく。変数分離の解を足し合わせれば進行波も表せるので、分離した形だけを考えても一般性は失われない。`,
+ proof:[R`$u=f(x)g(t)$ を波動方程式に代入すると $f''g=\dfrac1{v^2}fg''$。両辺を $fg$ で割ると $\dfrac{f''}f=\dfrac1{v^2}\dfrac{g''}g$。左辺は $x$ だけ、右辺は $t$ だけなので、どちらも定数 $k$。`,R`$f=e^{px}$ とおくと $p^2=k$。$k>0$ なら $f=Ae^{\sqrt kx}+Be^{-\sqrt kx}$、$k=0$ なら重解で $f=A+Bx$、$k<0$ なら $f=Ae^{i\alpha x}+Be^{-i\alpha x}$（$k=-\alpha^2$）。`,R`$k=0$ で $f(0)=f(l)=0$ を課すと $A=0$、$B=0$。まったく動かない解しかない。`,R`$k>0$ では $A+B=0$ と $A(e^{\sqrt kl}-e^{-\sqrt kl})=0$ から $A=B=0$。時間の部分も $e^{\pm\sqrt kvt}$ で、振動しない。`,R`$k<0$ なら時間の式は $g''=-\alpha^2v^2g$ となり、角振動数 $\omega=\alpha v$ の単振動になる。`],
  deps:['sc-wave-eq'],src:[['資料','2.1.3 配布資料 p.22–25']]},
 {id:'sc-string',s:'sc',c:2,k:'例',t:'両端を固定した弦',sh:'両端固定の弦',
  g:'両端で変位0という境界条件から、波形は sin(nπx/l) だけが許される。n − 1 個の節をもつ定常波。',
@@ -45,6 +52,7 @@ $$\ce{f_n(x)}=\sin\frac{\ck n\pi \cv x}{\ck l},\qquad \ce{g_n(t)}=a_n\cos(\ce{\o
 $n=0$ は振動なし、$-n$ は波形の上下反転で同じ定常波なので、$\ck n$ は自然数だけを考えればよい。$f_n$ は $n-1$ 個の節をもつ。
 
 同じ「境界条件で量子数が生まれる」構造が [[sc-box1d]] で現れる。`,
+ proof:[R`$f(0)=A+B=0$ から $B=-A$、$f(x)=A(e^{i\alpha x}-e^{-i\alpha x})=2iA\sin\alpha x$。`,R`$f(l)=2iA\sin\alpha l=0$ で $A\ne0$ なので $\alpha l=n\pi$。`,R`$\omega_n=\alpha_nv=\dfrac{n\pi v}l$。波長は $\lambda_n=\dfrac{2\pi}{\alpha_n}=\dfrac{2l}n$、つまり弦の長さが半波長の $n$ 倍。`,R`節（両端を除く）は $\dfrac{n\pi x}l=\pi,2\pi,\dots,(n-1)\pi$ の $n-1$ か所。`],
  deps:['sc-sepvar'],src:[['資料','2.2 配布資料 p.26–27（図2.4）']]},
 {id:'sc-membrane',s:'sc',c:2,k:'例',t:'4辺を固定した2次元の膜',sh:'2次元の膜',
  g:'変数分離を2回くり返すと、膜の振動は2つの整数 n, m で番号づけられる定常波の積になる。',
@@ -55,6 +63,21 @@ $n=0$ は振動なし、$-n$ は波形の上下反転で同じ定常波なので
 
 $$\cv u=a_{n,m}\sin\frac{\ck n\pi \cv x}{\ck a}\sin\frac{\ck m\pi \cv y}{\ck b}\cos(\ce{\omega_{n,m}}t-\phi_{n,m}),\qquad \ce{\omega_{n,m}}=\pi v\sqrt{\frac{\ck n^2}{\ck a^2}+\frac{\ck m^2}{\ck b^2}}$$
 
-$x$ 方向に $n-1$ 個、$y$ 方向に $m-1$ 個の節をもつ。変数が増えても分離をくり返せば1次元の問題に帰着する。3次元の箱 [[sc-box3d]] はこの量子版。`,
- deps:['sc-string'],src:[['資料','2.3 配布資料 p.27–31（図2.5–2.7）']]}
+$x$ 方向に $n-1$ 個、$y$ 方向に $m-1$ 個の節をもつ。変数が増えても分離をくり返せば1次元の問題に帰着する。3次元の箱 [[sc-box3d]] はこの量子版。
+
+**正方形の膜の縮重**（$a=b$、本サイトによる補足）：$(n,m)=(1,2)$ と $(2,1)$ は、振動の形が違うのに角振動数が等しい。このように違う状態が同じ値をもつことを、量子論では **縮重** と呼ぶ。対称性が高いほど縮重が増えるのは、膜でも立方体の箱（[[sc-box3d]]）でも同じである。`,
+ proof:[R`$u=F(x,y)g(t)$ と分けると $\dfrac1F\left(\dfrac{\partial^2F}{\partial x^2}+\dfrac{\partial^2F}{\partial y^2}\right)=\dfrac1{v^2}\dfrac{g''}g=-\kappa^2$。`,R`さらに $F=X(x)Y(y)$ とすると $\dfrac{X''}X=-\kappa^2-\dfrac{Y''}Y$。左辺は $x$ だけ、右辺は $y$ だけなので定数 $-p^2$。よって $X''=-p^2X$、$Y''=-q^2Y$、$p^2+q^2=\kappa^2$。`,R`4辺固定の条件は弦と同じなので $p=\dfrac{n\pi}a$、$q=\dfrac{m\pi}b$。`,R`時間の部分は $\omega=\kappa v=v\sqrt{p^2+q^2}=\pi v\sqrt{\dfrac{n^2}{a^2}+\dfrac{m^2}{b^2}}$。`],
+ deps:['sc-string'],src:[['資料','2.3 配布資料 p.27–31（図2.5–2.7）']]},
+{id:'sc-q2',s:'sc',c:2,k:'演習',t:'確認問題 2：弦と膜の定常波',sh:'確認問題 2',
+ g:'波動方程式の解の確認、節の位置、弦と膜の振動数の並び方の違い。',
+ sym:[],
+ body:R`本サイトで作った確認問題（資料にはない）。
+
+**(1)** $u=A\sin\left(\frac{3\pi x}l\right)\cos\omega t$ が波動方程式を満たすように $\omega$ を定め、節の位置（両端を除く）を求めよ。
+
+**(2)** 長さ 0.65 m、線密度 $4.0\times10^{-4}$ kg/m の弦を 70 N で張る。最も低い振動数を求めよ。
+
+**(3)** 正方形の膜（$a=b$）の振動数を、最も低いもの $\nu_{1,1}$ を1とした比で低いほうから5つ書け。弦の場合とどこが違うか。`,
+ proof:[R`(1) $\dfrac{\partial^2u}{\partial x^2}=-\dfrac{9\pi^2}{l^2}u$、$\dfrac1{v^2}\dfrac{\partial^2u}{\partial t^2}=-\dfrac{\omega^2}{v^2}u$ から $\omega=\dfrac{3\pi v}l$。節は $x=\dfrac l3,\dfrac{2l}3$。`,R`(2) $v=\sqrt{70/4.0\times10^{-4}}=418$ m/s。$\nu_1=\dfrac v{2l}=322$ Hz。`,R`(3) 振動数は $\sqrt{n^2+m^2}$ に比例する。$(1,1)$ が $\sqrt2$、$(1,2),(2,1)$ が $\sqrt5$、$(2,2)$ が $\sqrt8$、$(1,3),(3,1)$ が $\sqrt{10}$、$(2,3),(3,2)$ が $\sqrt{13}$。比は $1:1.58:2:2.24:2.55$。`,R`弦の比 $1:2:3:\cdots$ と違って整数倍にならない。太鼓の音の高さがはっきりしないのはこのため。`],
+ deps:['sc-string','sc-membrane'],src:[['本サイト','自作の確認問題と解答']]}
 );

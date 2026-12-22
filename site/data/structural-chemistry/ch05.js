@@ -8,6 +8,7 @@ NODES.push(
 $$\ce\mu\frac{d^2\cv x}{dt^2}=-\ck k\cv x,\qquad \ce\mu=\left(\frac1{\ck{m_1}}+\frac1{\ck{m_2}}\right)^{-1}=\frac{m_1m_2}{m_1+m_2}$$
 
 解は角振動数 $\omega=\sqrt{k/\mu}$ の単振動 $x(t)=X\cos(\omega t-\phi)$。分子の振動は換算質量 $\mu$ の質点の単振動に置き換えられる。回転（[[sc-rot2d]]）でも同じ $\mu$ が現れる。`,
+ proof:[R`ばねの伸びを $x=z_2-z_1-r_e$ とすると、$m_1\ddot z_1=+kx$、$m_2\ddot z_2=-kx$（伸びていれば互いに引き寄せられる）。`,R`足すと $m_1\ddot z_1+m_2\ddot z_2=0$。重心 $Z=\dfrac{m_1z_1+m_2z_2}{m_1+m_2}$ について $\ddot Z=0$、つまり等速運動。`,R`差をとると $\ddot x=\ddot z_2-\ddot z_1=-\dfrac{kx}{m_2}-\dfrac{kx}{m_1}=-k\left(\dfrac1{m_1}+\dfrac1{m_2}\right)x=-\dfrac k\mu x$。`,R`極端な場合：$m_2\gg m_1$ なら $\mu\approx m_1$（重いほうは動かない）。$m_1=m_2=m$ なら $\mu=m/2$。`],
  src:[['資料','3.6.1 配布資料 p.46–49（図3.11–3.12）']]},
 {id:'sc-ho',s:'sc',c:5,k:'定理',t:'1次元調和振動子',sh:'調和振動子',
  g:'ばねのポテンシャル ½kx² ではエネルギーが ℏω(v + ½) と等間隔に並ぶ。最低でも ℏω/2 のゼロ点エネルギーがある。',
@@ -65,5 +66,18 @@ $\cf U>\ck E$ の領域では解が振動せず、指数的に減衰する。
 $$\psi\propto\exp\!\left(-\sqrt{\frac{2\ck\mu(\cf U-\ck E)}{\hbar^2}}\ \cv x\right)$$
 
 高さと幅が有限の壁なら、波動関数は壁の中で減衰しながら反対側に抜ける（**トンネル効果**）。化学反応 $AX+B\to A+XB$ では、活性化エネルギー以下でも反応が進みうる。移動する原子が軽い（水素など）ほど、$U-E$ が小さいほど、壁が薄いほど起こりやすい。`,
- deps:['sc-ho'],src:[['資料','3.6.4 配布資料 p.55–59（図3.15–3.18）']]}
+ proof:[R`$v=0$ の転回点は $\dfrac12kX^2=\dfrac12\hbar\omega$ から $X^2=\dfrac{\hbar\omega}k=\dfrac\hbar{\sqrt{k\mu}}=\dfrac1\beta$。`,R`$\displaystyle\int_{-X}^X|\psi_0|^2dx=\sqrt{\frac\beta\pi}\int_{-1/\sqrt\beta}^{1/\sqrt\beta}e^{-\beta x^2}dx=\frac2{\sqrt\pi}\int_0^1e^{-\xi^2}d\xi=\mathrm{erf}(1)=0.843$。外側は 0.157。ばね定数にも質量にもよらない。`,R`壁の中（$U$ 一定）では $\psi''=\dfrac{2\mu(U-E)}{\hbar^2}\psi$ で右辺の係数が正なので、解は $e^{\pm\kappa x}$、$\kappa=\sqrt{2\mu(U-E)}/\hbar$。奥へ進むほど小さくなる $e^{-\kappa x}$ が主になる。`,R`厚さ $a$ の壁を抜ける確率は、壁が十分厚ければおよそ $e^{-2\kappa a}$（$|\psi|^2$ の比）。$\kappa\propto\sqrt\mu$ なので、軽い粒子ほど抜けやすい（この見積もりは本サイトによる補足）。`],
+ deps:['sc-ho'],src:[['資料','3.6.4 配布資料 p.55–59（図3.15–3.18）']]},
+{id:'sc-q5',s:'sc',c:5,k:'演習',t:'確認問題 3.6：2原子分子の振動',sh:'確認問題 3.6',
+ g:'HCl の振動数と赤外吸収の波長、同位体での変化、調和振動子の確率分布。',
+ sym:[],
+ body:R`本サイトで作った確認問題（資料にはない）。
+
+**(1)** $^1\mathrm H^{35}\mathrm{Cl}$ の換算質量は $1.627\times10^{-27}$ kg、ばね定数は 516 N/m である。角振動数、ゼロ点エネルギー、$v=0\to1$ の遷移で吸収する光の波長を求めよ。
+
+**(2)** H を D（重水素）に替えると、ばね定数は変わらず換算質量が $3.162\times10^{-27}$ kg になる。振動数は何倍になるか。
+
+**(3)** $\psi_1$（$v=1$）で存在確率密度が最大になる位置を求め、古典的な転回点と比べよ。`,
+ proof:[R`(1) $\omega=\sqrt{516/1.627\times10^{-27}}=5.63\times10^{14}\ \mathrm{s^{-1}}$。$\hbar\omega=5.94\times10^{-20}$ J、ゼロ点エネルギーは半分の $2.97\times10^{-20}$ J。$\lambda=\dfrac{2\pi c}\omega=3.34\times10^{-6}$ m $=3.34$ µm（赤外）。`,R`(2) $\omega\propto\mu^{-1/2}$ なので $\sqrt{1.627/3.162}=0.717$ 倍。重い同位体ほどゆっくり振動し、ゼロ点エネルギーも低い。`,R`(3) $|\psi_1|^2\propto x^2e^{-\beta x^2}$。微分して0とおくと $2x-2\beta x^3=0$、$x=\pm1/\sqrt\beta$。転回点は $\frac12kX^2=\frac32\hbar\omega$ から $X=\pm\sqrt{3/\beta}$。最大の位置は転回点より内側にある。`],
+ deps:['sc-reduced','sc-ho'],src:[['本サイト','自作の確認問題と解答']]}
 );
